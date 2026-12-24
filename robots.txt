@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tottakmarketing-blip.github.io/tottak/sitemap.xml
