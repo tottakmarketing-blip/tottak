@@ -100,11 +100,12 @@ img{display:block;max-width:100%;}
   font-size:33px;line-height:1.38;font-weight:800;letter-spacing:-0.035em;
   color:#FFFDF6;
 }
-.hero h1 .ul{color:var(--yellow);}
+.hero h1 .ul{color:var(--yellow);white-space:nowrap;}
 .hero .sub{
   margin-top:13px;font-size:13.5px;line-height:1.78;color:#B9BCC7;font-weight:400;
 }
 .hero .sub strong{color:#EFEDE6;font-weight:600;}
+.hero .sub .nw{white-space:nowrap;}
 /* 핵심 메시지 — H1 바로 아래, 검색하면 내 매장이 뜨는 글과 정보가 늘어나도록 (2026-12-21) */
 .hero .key-msg{
   margin-top:18px;display:flex;align-items:flex-start;gap:9px;
@@ -765,10 +766,12 @@ section.heroba{
   /* '15만원 / 4채널 / 제작·세팅' 세 칸이 한 줄에 균형 있게 들어가도록 살짝 축소 */
   .stats b{font-size:23px;}
 }
-/* 320~359px(구형 소형 폰)에서도 스탯 3칸이 한 줄에 들어가도록 */
+/* 320~359px(구형 소형 폰)에서도 스탯 3칸·히어로 타이틀 첫 줄이 한 줄에 들어가도록 */
 @media (max-width:359px){
   .stats > div{padding-left:11px;}
   .stats b{font-size:21px;}
+  .hero h1{font-size:29px;}
+  .hero .sub{font-size:13px;}
 }
 </style>
 </head>
@@ -782,9 +785,9 @@ section.heroba{
 
 <div class="hero">
   <span class="eyebrow">국가공인 경영지도사가 만든 소상공인 마케팅 대행</span>
-  <h1>직접 하자니 시간이 없고,<br>업체에 맡기자니 <span class="ul">월 50만 원 이상?!</span></h1>
+  <h1>직접 하자니 시간이 없고,<br>업체에 맡기자니<br><span class="ul">월 50만 원 이상?!</span></h1>
   <p class="key-msg"><svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>똑딱 마케팅은 네이버에 ‘지역 + 업종’을 검색하면,<br>내 매장이 <span class="hl">뜨는 글과 정보</span>가 늘어나게 하는 걸 제일 잘합니다.</span></p>
-  <p class="sub">장사하기도 바쁜데 마케팅까지 혼자 감당하실 건가요?<br>블로그 · 플레이스 · 당근 · 인스타, 비싼 돈 내지 말고 <strong>월 15만 원</strong>부터 시작하세요.</p>
+  <p class="sub">장사하기도 바쁜데 마케팅까지 혼자 감당하실 건가요?<br>블로그 · 플레이스 · 당근 · 인스타, 비싼 돈 내지 말고<br><span class="nw"><strong>월 15만 원</strong>부터 시작하세요.</span></p>
   <div class="stats">
     <div><b>15만원~</b><span>월 이용료<br>라이트 기준</span></div>
     <div><b>4채널</b><span>스탠다드 기준<br>대표 4대 채널 통합 관리</span></div>
