@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tottakmarketing-blip.github.io/tottak/sitemap.xml
+Sitemap: https://ttokttak.ai.kr/sitemap.xml
