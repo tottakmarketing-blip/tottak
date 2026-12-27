@@ -2,6 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K1MP127VKB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-K1MP127VKB');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>똑딱 마케팅 — 소상공인 대표 4채널 마케팅 대행</title>
 <meta name="description" content="블로그·인스타는 월 15만 원부터, 4채널은 스탠다드 첫 달 19.9만 원부터. 소상공인을 위한 마케팅 대행, 똑딱 마케팅.">
@@ -1740,6 +1748,48 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
   }
   window.addEventListener('scroll', onScroll, {passive: true});
   onScroll();
+})();
+</script>
+
+<script>
+/* GA4 핵심 클릭 이벤트 — 기존 동작(번호 복사·전화·문자 이동)은 그대로 두고 기록만 남긴다 */
+(function(){
+  function track(name, params){
+    if (typeof gtag === 'function') {
+      try { gtag('event', name, params); } catch (e) {}
+    }
+  }
+  function getLocation(el){
+    if (el.closest('.sticky-bar')) return 'sticky_bar';
+    if (el.closest('#contact')) return 'cta';
+    if (el.closest('footer')) return 'footer';
+    if (el.closest('.hero')) return 'hero';
+    return 'other';
+  }
+  document.addEventListener('click', function(e){
+    var target = e.target;
+    if (!target || !target.closest) return;
+    var copyBtn = target.closest('[data-copy]');
+    if (copyBtn) {
+      track('contact_click', { method: 'copy_number', location: getLocation(copyBtn) });
+      return;
+    }
+    var link = target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    var loc = getLocation(link);
+    if (/^tel:/i.test(href)) {
+      track('contact_click', { method: 'phone', location: loc });
+    } else if (/^sms:/i.test(href)) {
+      track('contact_click', { method: 'sms', location: loc });
+    } else if (link.closest('.hero-cta')) {
+      track('cta_click', {
+        cta: (link.textContent || '').replace(/\s+/g, ' ').trim(),
+        location: 'hero',
+        target: href.replace(/^#/, '')
+      });
+    }
+  }, false);
 })();
 </script>
 
