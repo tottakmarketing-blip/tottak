@@ -1793,5 +1793,212 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
 })();
 </script>
 
+<script>
+/* ============================================================================
+   똑딱 마케팅 — 홈페이지 방문 추적 스니펫 (v1, 2026-12-27)
+   ----------------------------------------------------------------------------
+   ■ 언제 쓰나
+     Apps Script 웹 앱을 배포해 주소(…/exec)를 받은 뒤,
+     ① 아래 TRACK_ENDPOINT 에 그 주소를 넣고
+     ② index.html 의 </body> 바로 위에 이 <script> 전체를 붙여 넣으면 끝.
+     (2026-12-27 실제 /exec URL을 넣어 홈페이지에 배포 완료 — 사이트 하단 <script> 확인)
+
+   ■ 무엇을 하나
+     매장별 링크  https://ttokttak.ai.kr/?c=601  로 들어온 방문에서
+     아래 이벤트를 Apps Script(구글 시트 '방문로그')로 보낸다.
+       · visit          페이지 진입 (페이지를 열 때마다)
+       · dwell_10s      10초 이상 화면을 보고 있을 때 (1회, 백그라운드 시간 제외)
+       · scroll_pricing #pricing 요금 섹션에 닿았을 때 (1회)
+       · scroll_cta     #contact 문의 섹션에 닿았을 때 (1회)
+       · phone          전화(tel:) 버튼 클릭
+       · sms            문자(sms:) 버튼 클릭
+       · copy_number    번호 복사([data-copy]) 버튼 클릭
+       · cta_pricing    히어로 '요금 보기'(.hero-cta → #pricing) 클릭
+       · cta_contact    히어로 '상담 문의'(.hero-cta → #contact) 클릭
+
+   ■ 코드(c)가 없는 방문은 보내지 않는다 (기본값 REQUIRE_CODE = true)
+     검색·광고 없이 그냥 들어온 일반 방문자나 크롤러까지 시트에 쌓이면
+     "어느 매장이 열었는지" 보려는 표가 금방 지저분해지기 때문이다.
+     일반 유입까지 함께 보고 싶을 때만 REQUIRE_CODE 를 false 로 바꾼다.
+     (이때도 서버는 코드 없는 요청을 기록하지 않도록 되어 있으니,
+      함께 기록하려면 Code.gs 의 코드 검사 부분도 풀어야 한다.)
+
+   ■ 안전성
+     · 응답을 읽지 않는 단방향 전송(mode:'no-cors' + keepalive)이라 CORS 문제가 없다.
+       Android Chrome · iOS Safari 모두 동작한다. (fetch 미지원 구형은 Image() 로 대체)
+     · 전송 실패는 조용히 무시한다. 페이지 동작(번호 복사·전화·문자 이동)을 방해하지 않는다.
+     · 쿠키·개인정보를 저장하지 않는다. 매장 구분용 익명 숫자 코드만 sessionStorage에 잠시 둔다.
+   ============================================================================ */
+(function () {
+  'use strict';
+
+  // ▼▼▼ ① 배포 후 받은 Apps Script 웹 앱 URL(끝이 /exec)로 바꿔 주세요 ▼▼▼
+  var TRACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwNv1GfVTr4jl-CPjH1gUPbadGEe9scg_H11RGOb5Adsg-Q6UfJbk5_T6FShpfvRyMY/exec';
+  // ▲▲▲ 예: 'https://script.google.com/macros/s/AKfycb.../exec'            ▲▲▲
+
+  // 코드(c)가 있을 때만 기록 (true 권장). 코드 없는 방문까지 기록하려면 false.
+  var REQUIRE_CODE = true;
+
+  var STORAGE_KEY = 'ttk_c';   // ?c=601 로 들어온 코드를 페이지 이동·새로고침 뒤에도 유지
+  var DWELL_MS = 10000;        // dwell_10s 기준: 화면에 보인 시간 10초
+
+  // 아직 웹 앱 URL을 넣지 않았으면 아무 것도 하지 않는다 (사이트에 넣어 두어도 안전).
+  if (!TRACK_ENDPOINT || TRACK_ENDPOINT.indexOf('PASTE_') === 0) return;
+
+  function ready(fn) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn, false);
+    else fn();
+  }
+
+  ready(function () {
+    try { init(); } catch (err) { /* 추적 오류가 페이지 동작을 막지 않게 */ }
+  });
+
+  function init() {
+    // ── 1) 매장코드 읽기 ──────────────────────────────────────────────
+    // 정식: ?c=601   ·   별칭: ?ref=601 (숫자일 때만 코드로 인정)
+    // 세션 동안 기억해 두어, 페이지 안에서 이동/스크롤하거나 새로고침해도 코드가 유지된다.
+    function normCode(v) {
+      v = String(v || '').replace(/[^0-9]/g, '');
+      return /^[0-9]{1,6}$/.test(v) ? v : '';
+    }
+    function queryParam(name) {
+      try {
+        var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(location.search);
+        return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+      } catch (err) { return ''; }
+    }
+
+    var code = normCode(queryParam('c')) || normCode(queryParam('ref'));
+    if (code) {
+      try { sessionStorage.setItem(STORAGE_KEY, code); } catch (err) {}
+    } else {
+      try { code = normCode(sessionStorage.getItem(STORAGE_KEY)); } catch (err) {}
+    }
+    if (REQUIRE_CODE && !code) return;
+
+    // ── 2) 공통 값 ────────────────────────────────────────────────────
+    var ua = String(navigator.userAgent || '');
+    var dev = /Mobi|Android|iPhone|iPad|iPod/i.test(ua) ? '모바일' : 'PC';
+    var ref = String(document.referrer || '').slice(0, 200);
+    var fired = {}; // 페이지당 1회만 보내는 이벤트 표시
+
+    // ── 3) 전송 ───────────────────────────────────────────────────────
+    // GET + no-cors + keepalive: 응답을 읽지 않으므로 CORS/preflight가 없다.
+    // (전화·문자 앱으로 화면이 넘어가도 keepalive 요청은 계속 나간다.)
+    function send(ev, detail) {
+      try {
+        var url = TRACK_ENDPOINT + (TRACK_ENDPOINT.indexOf('?') === -1 ? '?' : '&') +
+          'c=' + encodeURIComponent(code || '') +
+          '&ev=' + encodeURIComponent(ev) +
+          '&d=' + encodeURIComponent(String(detail || '').slice(0, 150)) +
+          '&dev=' + encodeURIComponent(dev) +
+          '&ref=' + encodeURIComponent(ref) +
+          '&ua=' + encodeURIComponent(ua.slice(0, 250)) +
+          '&_=' + Date.now();
+        if (window.fetch) {
+          fetch(url, { method: 'GET', mode: 'no-cors', keepalive: true, cache: 'no-store' })
+            .catch(function () {});
+        } else {
+          (new Image()).src = url; // 아주 오래된 브라우저 대비
+        }
+      } catch (err) {}
+    }
+
+    function once(ev, detail) {
+      if (fired[ev]) return;
+      fired[ev] = true;
+      send(ev, detail);
+    }
+
+    // ── 4) 페이지 진입 ────────────────────────────────────────────────
+    send('visit', location.pathname || '/');
+
+    // ── 5) 10초 이상 '화면에 보인' 시간 누적 → dwell_10s (1회) ─────────
+    (function armDwell() {
+      var remained = DWELL_MS;
+      var last = Date.now();
+      var timer = setInterval(function () {
+        var now = Date.now();
+        if (document.visibilityState !== 'hidden') remained -= (now - last);
+        last = now;
+        if (remained <= 0) {
+          clearInterval(timer);
+          once('dwell_10s', '10초 이상 체류');
+        }
+      }, 500);
+    })();
+
+    // ── 6) 요금/문의 섹션 도달: IntersectionObserver (1회씩) ──────────
+    function watchSection(id, ev, detail) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              io.disconnect();
+              once(ev, detail);
+              break;
+            }
+          }
+        }, { rootMargin: '0px 0px -25% 0px', threshold: 0.01 });
+        io.observe(el);
+      } else {
+        // 구형 브라우저 대비 스크롤 위치 확인
+        var check = function () {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.75 && r.bottom > 0) {
+            window.removeEventListener('scroll', check);
+            once(ev, detail);
+          }
+        };
+        window.addEventListener('scroll', check, { passive: true });
+        check();
+      }
+    }
+    watchSection('pricing', 'scroll_pricing', '#pricing 요금 섹션 진입');
+    watchSection('contact', 'scroll_cta', '#contact 문의 섹션 진입');
+
+    // ── 7) 클릭 이벤트: 전화 / 문자 / 번호 복사 / 히어로 CTA ──────────
+    function where(el) {
+      if (el.closest('.sticky-bar')) return '하단고정바';
+      if (el.closest('#contact')) return '문의영역';
+      if (el.closest('footer')) return '푸터';
+      if (el.closest('.hero')) return '히어로';
+      return '기타';
+    }
+
+    document.addEventListener('click', function (e) {
+      try {
+        var t = e.target;
+        if (!t || !t.closest) return;
+
+        var copyBtn = t.closest('[data-copy]');
+        if (copyBtn) {
+          send('copy_number', where(copyBtn));
+          return;
+        }
+
+        var link = t.closest('a[href]');
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+        var loc = where(link);
+
+        if (/^tel:/i.test(href)) {
+          send('phone', loc);
+        } else if (/^sms:/i.test(href)) {
+          send('sms', loc);
+        } else if (link.closest('.hero-cta')) {
+          var txt = (link.textContent || '').replace(/\s+/g, ' ').trim();
+          if (href.indexOf('#pricing') !== -1) send('cta_pricing', '히어로 버튼: ' + txt);
+          else if (href.indexOf('#contact') !== -1) send('cta_contact', '히어로 버튼: ' + txt);
+        }
+      } catch (err) {}
+    }, false);
+  }
+})();
+</script>
+
 </body>
 </html>
