@@ -1795,7 +1795,11 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
 
 <script>
 /* ============================================================================
-   똑딱 마케팅 — 홈페이지 방문 추적 스니펫 (v1, 2026-12-27)
+   똑딱 마케팅 — 홈페이지 방문 추적 스니펫 (v2, 2026-12-27)
+   ※ v2 변경: 웹 앱으로 보내는 매장코드 파라미터 이름을 c → sc 로 변경.
+     Google Apps Script는 쿼리 이름 c·sid·pid·file 을 예약어로 막아 두어
+     ?c=601 로 보내면 HTTP 400(Page Not Found)이 떨어진다.
+     (홈페이지 주소 ttokttak.ai.kr/?c=601 은 우리 도메인이라 그대로 쓴다.)
    ----------------------------------------------------------------------------
    ■ 언제 쓰나
      Apps Script 웹 앱을 배포해 주소(…/exec)를 받은 뒤,
@@ -1888,8 +1892,9 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
     // (전화·문자 앱으로 화면이 넘어가도 keepalive 요청은 계속 나간다.)
     function send(ev, detail) {
       try {
+        // ※ 매장코드는 반드시 'sc' 라는 이름으로 보낸다 ('c' 는 Apps Script 예약어 → 400 오류).
         var url = TRACK_ENDPOINT + (TRACK_ENDPOINT.indexOf('?') === -1 ? '?' : '&') +
-          'c=' + encodeURIComponent(code || '') +
+          'sc=' + encodeURIComponent(code || '') +
           '&ev=' + encodeURIComponent(ev) +
           '&d=' + encodeURIComponent(String(detail || '').slice(0, 150)) +
           '&dev=' + encodeURIComponent(dev) +
