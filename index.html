@@ -494,17 +494,14 @@ footer b{color:#9DA1AE;font-weight:600;}
 .sample-bar p b{font-size:13.5px;font-weight:800;color:var(--ink);}
 .sample-bar p span{color:#666B76;}
 
-.part-head{margin:0 0 11px;}
-.part-head .part-k,.partb summary .part-k{
+.part-k{
   display:inline-block;font-size:11px;font-weight:800;letter-spacing:0.1em;line-height:1.3;
   color:var(--yellow);background:var(--ink);border-radius:4px;padding:3px 7px 3px 8px;
   margin-right:7px;vertical-align:2px;
 }
-.part-head h3{display:inline;font-size:16px;font-weight:800;letter-spacing:-0.025em;color:var(--ink);}
-.part-head p{margin-top:5px;font-size:12.5px;line-height:1.6;color:var(--muted);letter-spacing:-0.005em;}
 
 /* PART A — 4대 채널 요약 */
-.ba-list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.ba-list{display:flex;flex-direction:column;gap:8px;margin-bottom:0;}
 .ba-ch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 13px 12px;box-shadow:var(--shadow);}
 .ba-ch-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
 .ba-ch-head .ico{
@@ -767,20 +764,26 @@ body{padding-bottom:max(64px, calc(56px + env(safe-area-inset-bottom)));}
 .steps-note{margin-top:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;font-size:12px;line-height:1.62;color:var(--body);letter-spacing:-0.01em;}
 .steps-note b{color:var(--ink);font-weight:800;}
 
-/* 3번 PART B 접기 */
-.partb{margin-top:4px;}
-.partb summary{display:block;list-style:none;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;box-shadow:var(--shadow);}
-.partb summary::-webkit-details-marker{display:none;}
-.partb summary .partb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
-.partb summary .part-k{margin-right:0;}
-.partb-toggle{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800;color:var(--green);white-space:nowrap;letter-spacing:-0.01em;}
-.partb-toggle .chev{width:15px;height:15px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease;}
-.partb:not([open]) .when-open{display:none;}
-.partb[open] .when-closed{display:none;}
-.partb[open] .chev{transform:rotate(180deg);}
-.partb-title{display:block;font-size:15.5px;font-weight:800;letter-spacing:-0.025em;line-height:1.45;color:var(--ink);}
-.partb-sub{display:block;margin-top:4px;font-size:12.5px;line-height:1.6;color:var(--muted);letter-spacing:-0.005em;}
-.partb[open] summary{margin-bottom:11px;border-color:var(--green-line);}
+/* 3번 파트 A·B·타 업체 비교 공통 드랍다운 — 하단 풀폭 바 버튼 (2026-12-30) */
+.dd{margin-top:4px;}
+.dd>summary{display:block;list-style:none;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 0 0;padding:14px 14px 13px;box-shadow:var(--shadow);transition:border-color .15s ease;}
+.dd>summary::-webkit-details-marker{display:none;}
+.dd .dd-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.dd summary .part-k{margin-right:0;}
+.dd-title{display:block;font-size:15.5px;font-weight:800;letter-spacing:-0.025em;line-height:1.45;color:var(--ink);}
+.dd-sub{display:block;margin-top:4px;font-size:12.5px;line-height:1.6;color:var(--muted);letter-spacing:-0.005em;}
+.dd[open]>summary{border-color:var(--green-line);}
+.dd-body{margin-top:11px;}
+.dd-bar{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;padding:0 14px;border:1.5px solid var(--green);border-radius:0 0 12px 12px;background:var(--green);color:#FFFFFF;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-0.01em;line-height:1.2;cursor:pointer;-webkit-appearance:none;appearance:none;box-shadow:var(--shadow);touch-action:manipulation;transition:background .15s ease,color .15s ease,transform .08s ease;}
+.dd-bar .chev{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:#FFFFFF;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease,stroke .15s ease;}
+.dd-bar .when-open{display:none;}
+.dd-bar:active{transform:translateY(1px);}
+.dd-bar:focus-visible{outline:3px solid rgba(20,83,61,.35);outline-offset:2px;}
+.dd[open]+.dd-bar{margin-top:11px;border-radius:12px;background:var(--green-tint);color:var(--green);}
+.dd[open]+.dd-bar .chev{transform:rotate(180deg);stroke:var(--green);}
+.dd[open]+.dd-bar .when-closed{display:none;}
+.dd[open]+.dd-bar .when-open{display:inline;}
+.dd-bar+.dd{margin-top:22px;}
 
 /* 7번 갤러리 — 2줄 + 펼쳐 보기 */
 .gal-more{margin-top:6px;}
@@ -931,8 +934,8 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
   .sticky-bar .sb{font-size:13.5px;}
   .cta{padding:36px 20px 30px;}
   .cta-sub .subbtn{font-size:13.5px;}
-  .partb summary{padding:14px 13px 13px;}
-  .partb-title{font-size:15px;}
+  .dd>summary{padding:14px 13px 13px;}
+  .dd-title{font-size:15px;}
 }
 @media (max-width:430px){
   .brandbar{padding:12px 18px;gap:10px;}
@@ -1180,12 +1183,13 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
     <p><b>A필라테스</b> <span>(신도시 오픈 6개월 차 · 도입 1개월 기준)</span></p>
   </div>
 
-  <div class="part-head">
-    <span class="part-k">PART A</span>
-    <h3>4대 채널 1개월 변화 요약</h3>
-    <p>도입 전(Before) → 1개월 관리 후(After)</p>
-  </div>
-
+  <details class="dd" id="partA">
+    <summary>
+      <span class="dd-top"><span class="part-k">PART A</span></span>
+      <span class="dd-title">4대 채널 1개월 변화 요약</span>
+      <span class="dd-sub">도입 전(Before) → 1개월 관리 후(After)</span>
+    </summary>
+    <div class="dd-body">
   <div class="ba-list">
     <div class="ba-ch">
       <div class="ba-ch-head">
@@ -1259,17 +1263,18 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
       </div>
     </div>
   </div>
+    </div>
+  </details>
+  <button class="dd-bar" type="button" data-dd="partA" aria-controls="partA" aria-expanded="false"><span class="when-closed">4개 채널 변화 펼쳐 보기</span><span class="when-open">접기</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 
-  <details class="partb">
+  <details class="dd" id="partB">
     <summary>
-      <span class="partb-top">
-        <span class="part-k">PART B</span>
-        <span class="partb-toggle"><span class="when-closed">5가지 펼쳐 보기</span><span class="when-open">접기</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-      </span>
-      <span class="partb-title">채널 세팅 디테일 Before → After</span>
-      <span class="partb-sub">인스타그램 프로필 세팅, 다섯 부분을 이렇게 손봤습니다.</span>
+      <span class="dd-top"><span class="part-k">PART B</span></span>
+      <span class="dd-title">채널 세팅 디테일 Before → After</span>
+      <span class="dd-sub">인스타그램 프로필 세팅, 다섯 부분을 이렇게 손봤습니다.</span>
     </summary>
 
+  <div class="dd-body">
   <div class="det-list">
     <div class="det">
       <div class="det-head">
@@ -1422,7 +1427,9 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
       </div>
     </div>
   </div>
+  </div>
   </details>
+  <button class="dd-bar" type="button" data-dd="partB" aria-controls="partB" aria-expanded="false"><span class="when-closed">5가지 펼쳐 보기</span><span class="when-open">접기</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 
   <p class="sample-note">실제 컨설팅·세팅 구조를 바탕으로 구성한 예시 화면입니다. 매장명과 소개 문구는 가상의 샘플입니다.</p>
 </section>
@@ -1463,6 +1470,13 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
   <div class="sec-head sec-head-bare">
     <span class="sec-no">5. 타 업체 비교</span>
   </div>
+  <details class="dd" id="compare">
+    <summary>
+      <span class="dd-top"><span class="part-k">비교표</span></span>
+      <span class="dd-title">4채널 개별 발주 vs 똑딱 마케팅</span>
+      <span class="dd-sub">월 비용·창구·글·채널 세팅·톤·계정·보고, 7가지 항목을 한 표로 비교했습니다.</span>
+    </summary>
+    <div class="dd-body">
   <div class="tablewrap">
     <table>
       <thead>
@@ -1512,6 +1526,9 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
     </table>
   </div>
   <p class="table-note">‘40~55만 원’은 네 채널을 업체에 개별 발주할 때의 시장 견적 범위입니다. 같은 견적이라도 업체와 채널 수에 따라 달라집니다.</p>
+    </div>
+  </details>
+  <button class="dd-bar" type="button" data-dd="compare" aria-controls="compare" aria-expanded="false"><span class="when-closed">비교표 펼쳐 보기</span><span class="when-open">접기</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 </section>
 
 <section class="band-dark" id="pricing">
@@ -2223,6 +2240,26 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
       msgEl.className = 'fc-msg ok';
       msgEl.textContent = '접수됐어요! 확인 후 남겨 주신 번호로 깔끔하게 정리해 문자로 보내드릴게요.';
     }, 450);
+  });
+})();
+</script>
+
+<script>
+/* 파트 A·B·타 업체 비교 드랍다운 — 하단 풀폭 바 버튼(접기/펼치기) */
+(function () {
+  var bars = document.querySelectorAll('.dd-bar[data-dd]');
+  Array.prototype.forEach.call(bars, function (btn) {
+    var dd = document.getElementById(btn.getAttribute('data-dd'));
+    if (!dd) return;
+    function sync() {
+      btn.setAttribute('aria-expanded', dd.open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () {
+      dd.open = !dd.open;
+      sync();
+    });
+    dd.addEventListener('toggle', sync);
+    sync();
   });
 })();
 </script>
