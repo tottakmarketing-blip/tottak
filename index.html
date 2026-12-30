@@ -837,44 +837,46 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
 /* ───────────── 10초 무료 체크 유입 폼 (요금 바로 아래, 2026-12-30) ───────────── */
 .freecheck{background:var(--ink);padding:2px 30px 40px;}
 .fc-card{
-  background:#FFFDF6;border:1.5px solid var(--yellow);border-radius:18px;
-  padding:22px 20px 18px;box-shadow:0 14px 34px rgba(0,0,0,0.28);
+  background:linear-gradient(165deg,#edfbf4 0%,#d2f4e2 100%);
+  border:2px solid #10B981;border-radius:18px;
+  padding:22px 20px 18px;
+  box-shadow:0 14px 34px rgba(0,0,0,0.30),0 0 0 4px rgba(16,185,129,0.16);
 }
 .fc-badge{
   display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:0.08em;
-  color:#6B4E00;background:var(--yellow-soft);border:1px solid var(--yellow-line);
+  color:#FFFFFF;background:#047857;border:1px solid #047857;
   border-radius:100px;padding:4px 11px;line-height:1.4;
 }
 .freecheck h2{
   margin-top:11px;font-size:21px;line-height:1.42;font-weight:800;
-  letter-spacing:-0.03em;color:var(--ink);
+  letter-spacing:-0.03em;color:#0F2E22;
 }
-.fc-sub{margin-top:7px;font-size:13.5px;line-height:1.7;color:var(--body);letter-spacing:-0.01em;}
+.fc-sub{margin-top:7px;font-size:13.5px;line-height:1.7;color:#1E4B3F;letter-spacing:-0.01em;}
 .fc-form{margin-top:16px;display:flex;flex-direction:column;gap:11px;}
 .fc-form[hidden]{display:none;}
-.fc-field label{display:block;margin-bottom:5px;font-size:12px;font-weight:800;color:#3A3F4C;letter-spacing:-0.005em;}
+.fc-field label{display:block;margin-bottom:5px;font-size:12px;font-weight:800;color:#0F2E22;letter-spacing:-0.005em;}
 .fc-field input{
   display:block;width:100%;height:50px;padding:0 14px;
-  background:#FFFFFF;border:1.5px solid #D5CCB9;border-radius:11px;
+  background:#FFFFFF;border:1.5px solid #7FC9AD;border-radius:11px;
   color:var(--ink);font-family:inherit;font-size:16px;font-weight:600;letter-spacing:-0.005em;
   outline:none;-webkit-appearance:none;appearance:none;
 }
-.fc-field input::placeholder{color:#9AA0AC;font-weight:500;letter-spacing:0;}
-.fc-field input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(20,83,61,0.13);}
-.fc-field input.invalid{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,0.10);}
+.fc-field input::placeholder{color:#8A97A3;font-weight:500;letter-spacing:0;}
+.fc-field input:focus{border-color:#0F766E;box-shadow:0 0 0 3px rgba(15,118,110,0.20);}
+.fc-field input.invalid{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,0.14);}
 .fc-btn{
   display:block;width:100%;min-height:54px;margin-top:3px;padding:0 12px;
-  background:var(--yellow);color:#231C05;border:0;border-radius:12px;
+  background:#0F766E;color:#FFFFFF;border:0;border-radius:12px;
   font-size:16.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;
-  box-shadow:0 3px 0 #C99300;cursor:pointer;
+  box-shadow:0 3px 0 #0A5550;cursor:pointer;
   transition:transform .08s ease, opacity .15s ease;
 }
-.fc-btn:active{transform:translateY(1px);box-shadow:0 2px 0 #C99300;}
+.fc-btn:active{transform:translateY(1px);box-shadow:0 2px 0 #0A5550;}
 .fc-btn:disabled{opacity:.6;cursor:default;}
-.fc-note{margin-top:11px;font-size:12px;line-height:1.6;color:#6B707C;text-align:center;letter-spacing:-0.005em;}
+.fc-note{margin-top:11px;font-size:12px;line-height:1.6;color:#28564A;text-align:center;letter-spacing:-0.005em;}
 .fc-msg{display:none;margin-top:14px;padding:13px 14px;border-radius:11px;font-size:13.5px;font-weight:700;line-height:1.65;text-align:center;letter-spacing:-0.01em;}
-.fc-msg.ok{display:block;background:var(--green-tint);border:1px solid var(--green-line);color:var(--green);}
-.fc-msg.err{display:block;background:#FDF0EE;border:1px solid #F0C4BD;color:#A3352A;font-weight:600;}
+.fc-msg.ok{display:block;background:#FFFFFF;border:2px solid #0F766E;color:#0F5132;}
+.fc-msg.err{display:block;background:#FFFFFF;border:2px solid #D06A5C;color:#9B2C1F;font-weight:700;}
 @media (max-width:430px){
   .freecheck{padding:2px 20px 32px;}
   .fc-card{padding:20px 16px 16px;}
