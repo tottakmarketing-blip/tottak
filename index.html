@@ -834,6 +834,52 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
   opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+/* ───────────── 10초 무료 체크 유입 폼 (요금 바로 아래, 2026-12-30) ───────────── */
+.freecheck{background:var(--ink);padding:2px 30px 40px;}
+.fc-card{
+  background:#FFFDF6;border:1.5px solid var(--yellow);border-radius:18px;
+  padding:22px 20px 18px;box-shadow:0 14px 34px rgba(0,0,0,0.28);
+}
+.fc-badge{
+  display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:0.08em;
+  color:#6B4E00;background:var(--yellow-soft);border:1px solid var(--yellow-line);
+  border-radius:100px;padding:4px 11px;line-height:1.4;
+}
+.freecheck h2{
+  margin-top:11px;font-size:21px;line-height:1.42;font-weight:800;
+  letter-spacing:-0.03em;color:var(--ink);
+}
+.fc-sub{margin-top:7px;font-size:13.5px;line-height:1.7;color:var(--body);letter-spacing:-0.01em;}
+.fc-form{margin-top:16px;display:flex;flex-direction:column;gap:11px;}
+.fc-form[hidden]{display:none;}
+.fc-field label{display:block;margin-bottom:5px;font-size:12px;font-weight:800;color:#3A3F4C;letter-spacing:-0.005em;}
+.fc-field input{
+  display:block;width:100%;height:50px;padding:0 14px;
+  background:#FFFFFF;border:1.5px solid #D5CCB9;border-radius:11px;
+  color:var(--ink);font-family:inherit;font-size:16px;font-weight:600;letter-spacing:-0.005em;
+  outline:none;-webkit-appearance:none;appearance:none;
+}
+.fc-field input::placeholder{color:#9AA0AC;font-weight:500;letter-spacing:0;}
+.fc-field input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(20,83,61,0.13);}
+.fc-field input.invalid{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,0.10);}
+.fc-btn{
+  display:block;width:100%;min-height:54px;margin-top:3px;padding:0 12px;
+  background:var(--yellow);color:#231C05;border:0;border-radius:12px;
+  font-size:16.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;
+  box-shadow:0 3px 0 #C99300;cursor:pointer;
+  transition:transform .08s ease, opacity .15s ease;
+}
+.fc-btn:active{transform:translateY(1px);box-shadow:0 2px 0 #C99300;}
+.fc-btn:disabled{opacity:.6;cursor:default;}
+.fc-note{margin-top:11px;font-size:12px;line-height:1.6;color:#6B707C;text-align:center;letter-spacing:-0.005em;}
+.fc-msg{display:none;margin-top:14px;padding:13px 14px;border-radius:11px;font-size:13.5px;font-weight:700;line-height:1.65;text-align:center;letter-spacing:-0.01em;}
+.fc-msg.ok{display:block;background:var(--green-tint);border:1px solid var(--green-line);color:var(--green);}
+.fc-msg.err{display:block;background:#FDF0EE;border:1px solid #F0C4BD;color:#A3352A;font-weight:600;}
+@media (max-width:430px){
+  .freecheck{padding:2px 20px 32px;}
+  .fc-card{padding:20px 16px 16px;}
+  .freecheck h2{font-size:20px;}
+}
 @media print{.sticky-bar,.toast{display:none !important;} body{padding-bottom:0 !important;}}
 
 @media (max-width:430px){
@@ -1546,6 +1592,28 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
   </div>
 </section>
 
+<!-- 10초 무료 체크 유입 폼 (요금 바로 아래, 2026-12-30) -->
+<section class="freecheck" id="free-check" aria-labelledby="fcTitle">
+  <div class="fc-card">
+    <span class="fc-badge">10초 무료 체크</span>
+    <h2 id="fcTitle">전화 통화가 부담스러우신가요?</h2>
+    <p class="fc-sub">매장명과 번호만 남겨 주시면 플레이스·인스타 상태 체크 결과를 문자로 보내드려요.</p>
+    <form class="fc-form" id="fcForm" novalidate>
+      <div class="fc-field">
+        <label for="fcStore">매장명</label>
+        <input type="text" id="fcStore" name="store" placeholder="예: OO필라테스" autocomplete="organization" maxlength="40" required>
+      </div>
+      <div class="fc-field">
+        <label for="fcPhone">연락받을 휴대폰 번호</label>
+        <input type="tel" id="fcPhone" name="phone" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" required>
+      </div>
+      <button class="fc-btn" id="fcBtn" type="submit">우리 매장 무료 체크받기</button>
+    </form>
+    <div class="fc-msg" id="fcMsg" role="status" aria-live="polite"></div>
+    <p class="fc-note">영업 전화 먼저 드리지 않아요. 문자로만 보내드립니다.</p>
+  </div>
+</section>
+
 <section id="sec06">
   <div class="sec-head">
     <span class="sec-no">7. 운영자 소개</span>
@@ -2003,6 +2071,157 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
       } catch (err) {}
     }, false);
   }
+})();
+</script>
+
+<script>
+/* 10초 무료 체크 유입 폼 — 기존 방문 추적 엔드포인트(구글시트 '방문로그')와 GA4로 함께 전송 */
+(function () {
+  'use strict';
+
+  var TRACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwNv1GfVTr4jl-CPjH1gUPbadGEe9scg_H11RGOb5Adsg-Q6UfJbk5_T6FShpfvRyMY/exec';
+  var STORAGE_KEY = 'ttk_c';
+
+  var form = document.getElementById('fcForm');
+  if (!form) return;
+  var storeEl = document.getElementById('fcStore');
+  var phoneEl = document.getElementById('fcPhone');
+  var btn = document.getElementById('fcBtn');
+  var msgEl = document.getElementById('fcMsg');
+  var sending = false;
+  var done = false;
+
+  function queryParam(name) {
+    try {
+      var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(location.search);
+      return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+    } catch (err) { return ''; }
+  }
+  function normCode(v) {
+    v = String(v || '').replace(/[^0-9]/g, '');
+    return /^[0-9]{1,6}$/.test(v) ? v : '';
+  }
+  // 기존 방문 추적 스니펫과 같은 규칙: ?c=(또는 ?ref=) 숫자 코드 → 세션 기억 → 없으면 ''
+  function readCode() {
+    var code = normCode(queryParam('c')) || normCode(queryParam('ref'));
+    if (code) {
+      try { sessionStorage.setItem(STORAGE_KEY, code); } catch (err) {}
+      return code;
+    }
+    try { code = normCode(sessionStorage.getItem(STORAGE_KEY)); } catch (err) {}
+    return code || '';
+  }
+  // 테스트 접수는 ?test=1 을 붙여 보낸다 (방문로그 상세에 [테스트] 표시)
+  function isTest() {
+    return /^(1|true|y|yes)$/i.test((queryParam('test') || '').trim());
+  }
+
+  // 휴대폰 번호 자동 포맷 (010-XXXX-XXXX, 그 밖의 10자리 번호는 XXX-XXX-XXXX)
+  function digitsOf(v) { return String(v || '').replace(/[^0-9]/g, ''); }
+  function formatPhone(v) {
+    var d = digitsOf(v).slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 6) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length <= 10) {
+      if (d.slice(0, 3) === '010') return d.slice(0, 3) + '-' + d.slice(3, 7) + (d.length > 7 ? '-' + d.slice(7) : '');
+      return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    }
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
+  }
+
+  phoneEl.addEventListener('input', function () {
+    var el = phoneEl;
+    var digitsBefore = digitsOf(el.value.slice(0, el.selectionStart == null ? el.value.length : el.selectionStart)).length;
+    var formatted = formatPhone(el.value);
+    el.value = formatted;
+    el.classList.remove('invalid');
+    try {
+      if (document.activeElement === el && el.setSelectionRange) {
+        var pos = 0, seen = 0;
+        while (pos < formatted.length && seen < digitsBefore) {
+          if (/[0-9]/.test(formatted.charAt(pos))) seen++;
+          pos++;
+        }
+        el.setSelectionRange(pos, pos);
+      }
+    } catch (err) {}
+  });
+  storeEl.addEventListener('input', function () { storeEl.classList.remove('invalid'); });
+
+  function showError(t) {
+    msgEl.className = 'fc-msg err';
+    msgEl.textContent = t;
+  }
+  function clearError() {
+    if (msgEl.className.indexOf('err') !== -1) { msgEl.className = 'fc-msg'; msgEl.textContent = ''; }
+  }
+
+  // 기존 방문 추적과 같은 방식: GET + no-cors + keepalive (응답을 읽지 않는 단방향 전송)
+  function sendTrack(code, ev, detail, dev, ua) {
+    try {
+      var ref = String(document.referrer || '').slice(0, 200);
+      var url = TRACK_ENDPOINT + (TRACK_ENDPOINT.indexOf('?') === -1 ? '?' : '&') +
+        'sc=' + encodeURIComponent(code || '') +
+        '&ev=' + encodeURIComponent(ev) +
+        '&d=' + encodeURIComponent(String(detail || '').slice(0, 150)) +
+        '&dev=' + encodeURIComponent(dev) +
+        '&ref=' + encodeURIComponent(ref) +
+        '&ua=' + encodeURIComponent(ua.slice(0, 250)) +
+        '&_=' + Date.now();
+      if (window.fetch) {
+        fetch(url, { method: 'GET', mode: 'no-cors', keepalive: true, cache: 'no-store' }).catch(function () {});
+      } else {
+        (new Image()).src = url;
+      }
+    } catch (err) {}
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending || done) return;
+    clearError();
+
+    var store = storeEl.value.replace(/\s+/g, ' ').trim();
+    var phoneDigits = digitsOf(phoneEl.value);
+    if (!store) {
+      storeEl.classList.add('invalid');
+      showError('매장명을 입력해 주세요.');
+      try { storeEl.focus(); } catch (err) {}
+      return;
+    }
+    if (!/^01[016789][0-9]{7,8}$/.test(phoneDigits)) {
+      phoneEl.classList.add('invalid');
+      showError('휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)');
+      try { phoneEl.focus(); } catch (err) {}
+      return;
+    }
+
+    var phone = formatPhone(phoneDigits);
+    var test = isTest();
+    var code = readCode() || 'direct';
+    var ua = String(navigator.userAgent || '');
+    var dev = /Mobi|Android|iPhone|iPad|iPod/i.test(ua) ? '모바일' : 'PC';
+    var detail = (test ? '[테스트] ' : '') + '무료체크요청 | 매장:' + store.slice(0, 40) + ' | 번호:' + phone;
+
+    sending = true;
+    btn.disabled = true;
+    btn.textContent = '접수 중…';
+
+    sendTrack(code, 'lead_free_check', detail, dev, ua);
+    try {
+      if (typeof gtag === 'function') {
+        gtag('event', 'lead_free_check', { code: code, device: dev, test: test ? 1 : 0 });
+      }
+    } catch (err) {}
+
+    setTimeout(function () {
+      sending = false;
+      done = true;
+      form.hidden = true;
+      msgEl.className = 'fc-msg ok';
+      msgEl.textContent = '접수됐어요! 확인 후 남겨 주신 번호로 깔끔하게 정리해 문자로 보내드릴게요.';
+    }, 450);
+  });
 })();
 </script>
 
