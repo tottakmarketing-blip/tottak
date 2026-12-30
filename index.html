@@ -493,6 +493,7 @@ footer b{color:#9DA1AE;font-weight:600;}
 .sample-bar p{font-size:13px;line-height:1.55;color:#54596A;letter-spacing:-0.01em;}
 .sample-bar p b{font-size:13.5px;font-weight:800;color:var(--ink);}
 .sample-bar p span{color:#666B76;}
+.sample-bar p .sb-part{display:inline-block;}
 
 .part-k{
   display:inline-block;font-size:11px;font-weight:800;letter-spacing:0.1em;line-height:1.3;
@@ -631,6 +632,34 @@ footer b{color:#9DA1AE;font-weight:600;}
   padding-left:11px;position:relative;
 }
 .sample-note::before{content:'※';position:absolute;left:0;top:0;}
+
+/* ───────────── 3. 실제 사례 — ○○○ 필라테스 매출 변화 카드 (2026-12-30) ───────────── */
+.rev-card{
+  position:relative;background:var(--card);border:1.5px solid var(--green-line);
+  border-radius:16px;padding:15px 13px 11px;margin:0 0 16px;
+  box-shadow:0 10px 24px rgba(20,83,61,0.10);
+}
+.rev-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.rev-head-l{min-width:0;}
+.rev-kicker{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:0.01em;line-height:1.45;
+  color:#14533D;background:#E4F2EB;border:1px solid var(--green-line);border-radius:100px;padding:2px 8px;
+  white-space:nowrap;
+}
+.rev-headline{margin-top:7px;font-size:16px;font-weight:800;letter-spacing:-0.025em;line-height:1.35;color:var(--ink);}
+.rev-headline b{color:#0F4432;font-weight:800;background:linear-gradient(transparent 60%, #CDE8DB 60%);}
+.rev-badge{
+  flex:0 0 auto;text-align:center;background:linear-gradient(160deg,#1F6A52 0%,#14533D 100%);
+  border-radius:12px;padding:7px 11px 6px;box-shadow:0 5px 14px rgba(20,83,61,0.26);
+}
+.rev-badge strong{display:block;font-size:20px;font-weight:800;letter-spacing:-0.03em;line-height:1.15;color:#FFFDF6;}
+.rev-badge span{display:block;margin-top:2px;font-size:10px;font-weight:700;letter-spacing:-0.01em;line-height:1.3;color:#B9E2CE;}
+.rev-svg{display:block;width:100%;height:auto;margin-top:5px;}
+.rev-svg text{font-family:inherit;}
+.rev-note{
+  margin-top:2px;padding-top:8px;border-top:1px dashed var(--green-line);
+  font-size:10.5px;line-height:1.55;color:#5C6B64;letter-spacing:-0.01em;
+}
 
 /* ───────────── 히어로 직후 — 맡기기 전 / 맡긴 후 네이버 검색 이미지화 (2026-12-21) ───────────── */
 section.heroba{
@@ -883,6 +912,9 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
   section.band-stone{padding-top:34px;padding-bottom:24px;}
   section.band-dark{padding-top:34px;padding-bottom:26px;}
   .sample-bar{padding:9px 11px;gap:8px;}
+  .rev-card{padding:14px 11px 10px;}
+  .rev-headline{font-size:15px;}
+  .rev-badge strong{font-size:19px;}
   .ba-flow{grid-template-columns:1fr;gap:5px;}
   .ba-flow .ba-arrow{width:14px;height:12px;justify-self:center;transform:rotate(90deg);}
   .det-cols{grid-template-columns:1fr;gap:5px;}
@@ -1173,14 +1205,62 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
 
 <section id="sec03" class="band-stone">
   <div class="sec-head">
-    <span class="sec-no">3. 도입 1개월 관리 전·후 예시</span>
-    <h2>1개월이면, 채널이<br>이렇게 달라집니다.</h2>
-    <p class="lead">실제 컨설팅에서 진행한 채널 세팅 구조를 가상의 매장에 대입해, <b>도입 전</b>과 <b>1개월 관리 후</b>를 나란히 정리했습니다. 화려한 숫자보다, 어디를 어떻게 손봤는지를 먼저 봐 주세요.</p>
+    <span class="sec-no">3. 실제 사례</span>
+    <h2>1개월이면, 매출이<br>이렇게 달라집니다.</h2>
+    <p class="lead">실제로 진행한 <b>○○○ 필라테스</b> 사례입니다. <b>2026년 11월</b> 월 매출 500만 원에서 <b>1개월 관리 후인 12월</b> 1,200만 원으로 늘었습니다. 어떤 부분을 어떻게 바꿨는지, 아래에서 먼저 확인해 보세요.</p>
   </div>
 
   <div class="sample-bar">
-    <span class="sample-chip">샘플 예시</span>
-    <p><b>A필라테스</b> <span>(신도시 오픈 6개월 차 · 도입 1개월 기준)</span></p>
+    <span class="sample-chip">실제 사례</span>
+    <p><b>○○○ 필라테스</b> <span class="sb-part">(2026년 11월 → 12월</span> <span class="sb-part">· 1개월 관리 후)</span></p>
+  </div>
+
+  <div class="rev-card">
+    <div class="rev-head">
+      <div class="rev-head-l">
+        <span class="rev-kicker">월 매출 변화</span>
+        <p class="rev-headline">1개월 만에 매출 <b>2.4배</b></p>
+      </div>
+      <div class="rev-badge" aria-label="매출 700만 원 증가, 140퍼센트 상승, 2.4배 상승">
+        <strong>+700만 원</strong>
+        <span>+140% · 2.4배 상승</span>
+      </div>
+    </div>
+    <svg class="rev-svg" viewBox="0 0 322 208" role="img" aria-label="○○○ 필라테스 월 매출 비교. 2026년 11월 관리 전 500만 원, 2026년 12월 관리 1개월 후 1,200만 원. 700만 원 증가, 140퍼센트 상승, 2.4배 상승.">
+      <defs>
+        <linearGradient id="revBeforeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8E9AA9"/>
+          <stop offset="1" stop-color="#636F7D"/>
+        </linearGradient>
+        <linearGradient id="revAfterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#23815F"/>
+          <stop offset="1" stop-color="#0F4432"/>
+        </linearGradient>
+        <marker id="revArrowHead" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+          <path d="M1 1 L11 6 L1 11 Z" fill="#14533D"/>
+        </marker>
+      </defs>
+      <rect x="194" y="22" width="88" height="150" rx="10" fill="#F1F8F4"/>
+      <line x1="54" y1="22" x2="316" y2="22" stroke="#BDCFC6" stroke-width="1.2" stroke-dasharray="3 4"/>
+      <line x1="54" y1="47" x2="316" y2="47" stroke="#BDCFC6" stroke-width="1.2" stroke-dasharray="3 4"/>
+      <line x1="54" y1="109.5" x2="316" y2="109.5" stroke="#BDCFC6" stroke-width="1.2" stroke-dasharray="3 4"/>
+      <line x1="54" y1="172" x2="316" y2="172" stroke="#8FA69B" stroke-width="1.5"/>
+      <text x="46" y="25.8" text-anchor="end" font-size="10.5" font-weight="600" fill="#6C7A74">1,200만</text>
+      <text x="46" y="50.8" text-anchor="end" font-size="10.5" font-weight="600" fill="#6C7A74">1,000만</text>
+      <text x="46" y="113.3" text-anchor="end" font-size="10.5" font-weight="600" fill="#6C7A74">500만</text>
+      <text x="46" y="175.8" text-anchor="end" font-size="10.5" font-weight="600" fill="#6C7A74">0</text>
+      <path d="M102 172 V116.5 Q102 109.5 109 109.5 H151 Q158 109.5 158 116.5 V172 Z" fill="url(#revBeforeGrad)"/>
+      <text x="130" y="101" text-anchor="middle" font-size="12.5" font-weight="800" fill="#47525F">500만 원</text>
+      <path d="M210 172 V29 Q210 22 217 22 H259 Q266 22 266 29 V172 Z" fill="url(#revAfterGrad)"/>
+      <text x="238" y="13.5" text-anchor="middle" font-size="14" font-weight="800" fill="#14533D">1,200만 원</text>
+      <path d="M166 101 Q 190 95 200 55" fill="none" stroke="#14533D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#revArrowHead)"/>
+      <circle cx="166" cy="101" r="3" fill="#14533D"/>
+      <text x="130" y="190" text-anchor="middle" font-size="11.5" font-weight="800" fill="#47525F">2026년 11월</text>
+      <text x="130" y="203" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7A838E">관리 전</text>
+      <text x="238" y="190" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14533D">2026년 12월</text>
+      <text x="238" y="203" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F7A5C">관리 1개월 후</text>
+    </svg>
+    <p class="rev-note">* ○○○ 필라테스 실제 사례 기준이며, 매장 여건에 따라 결과는 달라질 수 있습니다.</p>
   </div>
 
   <details class="dd" id="partA">
@@ -1285,7 +1365,7 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
         <div class="det-pane before">
           <span class="ba-pill">관리 전</span>
           <div class="mock">
-            <div class="pf-before"><span>A필라테스</span><small>PILATES</small></div>
+            <div class="pf-before"><span>○○○</span><small>PILATES</small></div>
           </div>
           <p class="det-cap">흐릿한 간판 로고 사진</p>
         </div>
@@ -1319,7 +1399,7 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
         <div class="det-pane before">
           <span class="ba-pill">관리 전</span>
           <div class="mock stack">
-            <div class="ig-name">A필라테스</div>
+            <div class="ig-name">○○○ 필라테스</div>
           </div>
           <p class="det-cap">단순 매장 이름</p>
         </div>
@@ -1327,7 +1407,7 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
         <div class="det-pane after">
           <span class="ba-pill">관리 후</span>
           <div class="mock stack">
-            <div class="ig-name"><b>OO시</b> A필라테스 <b>개인레슨</b> | 체형교정·통증케어</div>
+            <div class="ig-name"><b>OO시</b> ○○○ 필라테스 <b>개인레슨</b> | 체형교정·통증케어</div>
             <div class="kw-chips"><span>OO시</span><span>개인레슨</span><span>체형교정</span></div>
           </div>
           <p class="det-cap">‘지역명 + 핵심 수업명’을 이름에 배치</p>
@@ -1377,7 +1457,7 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
         <div class="det-pane before">
           <span class="ba-pill">관리 전</span>
           <div class="mock stack">
-            <div class="ig-link">a-pilates.kr/trial</div>
+            <div class="ig-link">ooo-pilates.kr/trial</div>
           </div>
           <p class="det-cap">링크만 단독 노출</p>
         </div>
@@ -1386,7 +1466,7 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
           <span class="ba-pill">관리 후</span>
           <div class="mock stack">
             <p class="ig-cta"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>OO시역 도보 5분 <b>(주차 가능)</b> | 체험·상담 DM &amp; 링크</span></p>
-            <div class="ig-link">a-pilates.kr/trial</div>
+            <div class="ig-link">ooo-pilates.kr/trial</div>
           </div>
           <p class="det-cap">위치·주차·DM·예약 링크를 한눈에</p>
         </div>
@@ -1405,8 +1485,8 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
             <div class="hl-row">
               <div class="hl-item"><span class="hl-circle b1">+</span><span class="hl-title">New</span></div>
               <div class="hl-item"><span class="hl-circle b2">체험분석<br>도입</span><span class="hl-title">체험분석기 도입</span></div>
-              <div class="hl-item"><span class="hl-circle b3">a_pilates</span><span class="hl-title">a_pilates</span></div>
-              <div class="hl-item"><span class="hl-circle b4">A필라테스</span><span class="hl-title">A필라테스</span></div>
+              <div class="hl-item"><span class="hl-circle b3">ooo_pilates</span><span class="hl-title">ooo_pilates</span></div>
+              <div class="hl-item"><span class="hl-circle b4">○○○</span><span class="hl-title">○○○ 필라테스</span></div>
             </div>
           </div>
           <p class="det-cap">제각각인 썸네일과 메뉴 이름</p>
@@ -1431,7 +1511,7 @@ footer a{color:#C9CCD6;text-decoration:underline;text-underline-offset:2px;}
   </details>
   <button class="dd-bar" type="button" data-dd="partB" aria-controls="partB" aria-expanded="false"><span class="when-closed">5가지 펼쳐 보기</span><span class="when-open">접기</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 
-  <p class="sample-note">실제 컨설팅·세팅 구조를 바탕으로 구성한 예시 화면입니다. 매장명과 소개 문구는 가상의 샘플입니다.</p>
+  <p class="sample-note">PART B의 화면은 실제 세팅 내용을 바탕으로 재구성한 예시이며, 실제 프로필 화면과 세부 문구는 다를 수 있습니다.</p>
 </section>
 
 <section>
