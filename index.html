@@ -1120,6 +1120,81 @@ footer a{color:#FFD3BE;text-decoration:underline;text-underline-offset:2px;}
   .cmp4-rows li{font-size:12px;padding:5px 0;}
   .cmp4-badge{font-size:10px;right:6px;padding:2px 7px;}
 }
+
+/* ───────────── 2026-12-31 스크롤 연동 플로팅 '무료 체크' 버튼(FAB) + 미니 입력 팝업 ───────────── */
+#fcFab{
+  position:fixed;right:16px;bottom:76px;z-index:56;
+  display:inline-flex;align-items:center;gap:8px;
+  height:46px;padding:0 18px 0 14px;
+  border:0;border-radius:100px;
+  background:linear-gradient(135deg,#FF6433 0%,#D94112 100%);
+  color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-0.02em;line-height:1;
+  box-shadow:0 8px 24px rgba(242,92,42,.38);
+  cursor:pointer;white-space:nowrap;
+  opacity:0;pointer-events:none;transform:translateY(12px);
+  transition:opacity .24s ease, transform .24s ease, bottom .22s ease, filter .15s ease;
+}
+#fcFab.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+#fcFab:hover{filter:brightness(1.06);}
+#fcFab:active{transform:translateY(1px);filter:brightness(.96);}
+#fcFab .fc-fab-dot{
+  flex:0 0 8px;width:8px;height:8px;border-radius:50%;
+  background:#FFD166;box-shadow:0 0 0 2px rgba(255,209,102,.30);
+  animation:fcDotBlink 1.4s ease-in-out infinite;
+}
+@media (max-width:1023px){
+  #fcFab.fc-fab--no-bar{bottom:20px;}
+}
+@media (min-width:1024px){
+  #fcFab{right:24px;bottom:24px;}
+}
+/* 미니 입력 팝업 */
+#fcModal{
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  visibility:hidden;opacity:0;
+  transition:opacity .22s ease, visibility 0s linear .22s;
+}
+#fcModal.open{visibility:visible;opacity:1;transition:opacity .22s ease;}
+.fc-modal-dim{position:absolute;inset:0;background:rgba(15,23,20,.48);}
+.fc-modal-card{
+  position:relative;width:100%;max-width:420px;max-height:calc(100vh - 40px);overflow-y:auto;
+  background:linear-gradient(155deg,#FFFDF8 0%,#FFF0E2 100%) padding-box,linear-gradient(135deg,#FF4D1A 0%,#FF8C32 45%,#FFB703 100%) border-box;
+  border:2.5px solid transparent;border-radius:18px;
+  padding:22px 20px 18px;
+  box-shadow:0 18px 48px rgba(0,0,0,.34);
+  transform:translateY(16px) scale(.98);transition:transform .24s ease;
+}
+#fcModal.open .fc-modal-card{transform:none;}
+.fc-modal-card h2{
+  margin-top:11px;font-size:20px;line-height:1.42;font-weight:800;
+  letter-spacing:-0.03em;color:#0E2B24;padding-right:30px;
+}
+.fc-modal-close{
+  position:absolute;top:10px;right:10px;width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;
+  background:#FFFFFF;border:1.5px solid #F0C7AE;border-radius:50%;
+  color:#7A2E12;font-family:inherit;font-size:15px;font-weight:800;line-height:1;cursor:pointer;
+}
+.fc-modal-close:hover{background:#FFF3EA;}
+.fc-modal-done{padding:8px 0 2px;text-align:center;}
+.fc-modal-done p{margin:6px 0 14px;font-size:15px;font-weight:800;line-height:1.65;color:#0A392F;letter-spacing:-0.02em;}
+.fc-modal-done .fc-btn{margin-top:0;}
+.fc-modal-done[hidden]{display:none;}
+@media (max-width:639px){
+  #fcModal{align-items:flex-end;padding:0;}
+  .fc-modal-card{max-width:none;max-height:86vh;border-radius:20px 20px 0 0;border-bottom:0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));}
+  #fcModal .fc-modal-card{transform:translateY(48px);}
+  #fcModal.open .fc-modal-card{transform:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  #fcFab{transform:none;transition:opacity .01s linear;}
+  #fcFab.show{transform:none;}
+  #fcFab .fc-fab-dot{animation:none;opacity:1;}
+  #fcModal,#fcModal.open{transition:none;}
+  .fc-modal-card,#fcModal .fc-modal-card,#fcModal.open .fc-modal-card{transform:none;transition:none;}
+}
+@media print{#fcFab,#fcModal{display:none !important;}}
 </style>
 </head>
 <body>
@@ -2158,6 +2233,35 @@ footer a{color:#FFD3BE;text-decoration:underline;text-underline-offset:2px;}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 2026-12-31 스크롤 연동 플로팅 '무료 체크' 버튼 + 미니 입력 팝업 -->
+<button type="button" id="fcFab" aria-haspopup="dialog" aria-controls="fcModal" aria-label="10초 무료 체크 신청 열기" aria-hidden="true" tabindex="-1"><span class="fc-fab-dot" aria-hidden="true"></span><span>무료 체크</span></button>
+<div id="fcModal" aria-hidden="true">
+  <div class="fc-modal-dim" data-fc-close></div>
+  <div class="fc-modal-card" role="dialog" aria-modal="true" aria-labelledby="fcModalTitle">
+    <button type="button" class="fc-modal-close" id="fcModalClose" aria-label="닫기">✕</button>
+    <span class="fc-badge">10초 무료 체크</span>
+    <h2 id="fcModalTitle">전화 통화가 부담스러우신가요?</h2>
+    <p class="fc-sub">매장명과 번호만 남겨 주시면 플레이스·인스타 상태 체크 결과를 문자로 보내드려요.</p>
+    <form class="fc-form" id="fcModalForm" novalidate>
+      <div class="fc-field">
+        <label for="fcModalStore">매장명</label>
+        <input type="text" id="fcModalStore" name="store" placeholder="예: OO필라테스" autocomplete="organization" maxlength="40" required>
+      </div>
+      <div class="fc-field">
+        <label for="fcModalPhone">연락받을 휴대폰 번호</label>
+        <input type="tel" id="fcModalPhone" name="phone" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" required>
+      </div>
+      <button class="fc-btn" id="fcModalBtn" type="submit">우리 매장 무료 체크받기</button>
+    </form>
+    <div class="fc-modal-done" id="fcModalDone" role="status" aria-live="polite" hidden>
+      <p>신청이 접수되었습니다!<br>빠른 시일 내에 문자로 보내드리겠습니다.</p>
+      <button type="button" class="fc-btn" id="fcModalOk">확인</button>
+    </div>
+    <div class="fc-msg" id="fcModalMsg" role="status" aria-live="polite"></div>
+    <p class="fc-note">영업 전화 먼저 드리지 않아요. 문자로만 보내드립니다.</p>
+  </div>
+</div>
+
 <script>
 (function(){
   var bar = document.getElementById('stickyBar');
@@ -2621,6 +2725,275 @@ footer a{color:#FFD3BE;text-decoration:underline;text-underline-offset:2px;}
     });
     dd.addEventListener('toggle', sync);
     sync();
+  });
+})();
+</script>
+
+<script>
+/* 2026-12-31 플로팅 '무료 체크' 버튼(FAB) 표시 제어 + 미니 입력 팝업 (기존 #fcForm 스크립트는 그대로 둠) */
+(function () {
+  'use strict';
+
+  var TRACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwNv1GfVTr4jl-CPjH1gUPbadGEe9scg_H11RGOb5Adsg-Q6UfJbk5_T6FShpfvRyMY/exec';
+  var STORAGE_KEY = 'ttk_c';
+
+  var fab = document.getElementById('fcFab');
+  var modal = document.getElementById('fcModal');
+  if (!fab || !modal) return;
+  var freeCheck = document.getElementById('free-check');
+  var contact = document.getElementById('contact');
+  var stickyBar = document.getElementById('stickyBar');
+  var closeBtn = document.getElementById('fcModalClose');
+  var dim = modal.querySelector('.fc-modal-dim');
+  var form = document.getElementById('fcModalForm');
+  var storeEl = document.getElementById('fcModalStore');
+  var phoneEl = document.getElementById('fcModalPhone');
+  var btn = document.getElementById('fcModalBtn');
+  var msgEl = document.getElementById('fcModalMsg');
+  var doneEl = document.getElementById('fcModalDone');
+  var okBtn = document.getElementById('fcModalOk');
+
+  var modalOpen = false, sending = false, done = false, lastFocus = null, autoCloseTimer = null;
+
+  /* ── FAB 표시/숨김 ── */
+  var fabShown = false, ticking = false;
+  function computeShow() {
+    if (modalOpen) return false;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    var pastCard = true, beforeContact = true;
+    if (freeCheck) {
+      var fr = freeCheck.getBoundingClientRect();
+      // #free-check 카드가 조금이라도 뷰포트에 보이면(또는 그 위쪽이면) 숨김. 카드를 완전히 지나쳤을 때만 후보.
+      pastCard = fr.bottom <= 0;
+    }
+    if (contact) {
+      var cr = contact.getBoundingClientRect();
+      // #contact 섹션이 뷰포트에 들어오거나 지나가면 숨김
+      beforeContact = cr.top >= vh;
+    }
+    return pastCard && beforeContact;
+  }
+  function updateFab() {
+    ticking = false;
+    var show = computeShow();
+    if (show === fabShown) return;
+    fabShown = show;
+    fab.classList.toggle('show', show);
+    fab.setAttribute('aria-hidden', show ? 'false' : 'true');
+    fab.tabIndex = show ? 0 : -1;
+  }
+  function scheduleUpdate() {
+    if (ticking) return;
+    ticking = true;
+    if (window.requestAnimationFrame) window.requestAnimationFrame(updateFab);
+    else setTimeout(updateFab, 16);
+  }
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function () { scheduleUpdate(); }, { threshold: [0, 0.01, 1] });
+    if (freeCheck) io.observe(freeCheck);
+    if (contact) io.observe(contact);
+  }
+  // 하단 고정바(.sticky-bar)가 숨겨져 있으면 FAB를 아래로 내림
+  function syncBar() {
+    if (!stickyBar) return;
+    fab.classList.toggle('fc-fab--no-bar', !stickyBar.classList.contains('show'));
+  }
+  if (stickyBar) {
+    if ('MutationObserver' in window) {
+      new MutationObserver(syncBar).observe(stickyBar, { attributes: true, attributeFilter: ['class'] });
+    }
+    syncBar();
+  }
+
+  /* ── 팝업 열기/닫기 ── */
+  function focusables() {
+    var sel = 'button:not([disabled]),input:not([disabled]),[href],select,textarea';
+    var list = modal.querySelectorAll(sel);
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.offsetParent === null) continue;
+      out.push(el);
+    }
+    return out;
+  }
+  function openModal() {
+    if (modalOpen) return;
+    modalOpen = true;
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    updateFab();
+    setTimeout(function () {
+      try {
+        if (!done && storeEl) storeEl.focus();
+        else if (closeBtn) closeBtn.focus();
+      } catch (err) {}
+    }, 60);
+  }
+  function closeModal() {
+    if (!modalOpen) return;
+    modalOpen = false;
+    if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; }
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    scheduleUpdate();
+    try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (err) {}
+  }
+  fab.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (dim) dim.addEventListener('click', closeModal);
+  if (okBtn) okBtn.addEventListener('click', closeModal);
+  document.addEventListener('keydown', function (e) {
+    if (!modalOpen) return;
+    if (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === 'Tab' || e.keyCode === 9) {
+      var f = focusables();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ── 전송 헬퍼: 기존 #fcForm 스크립트와 같은 규칙 ── */
+  function queryParam(name) {
+    try {
+      var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(location.search);
+      return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+    } catch (err) { return ''; }
+  }
+  function normCode(v) {
+    v = String(v || '').replace(/[^0-9]/g, '');
+    return /^[0-9]{1,6}$/.test(v) ? v : '';
+  }
+  function readCode() {
+    var code = normCode(queryParam('c')) || normCode(queryParam('ref'));
+    if (code) {
+      try { sessionStorage.setItem(STORAGE_KEY, code); } catch (err) {}
+      return code;
+    }
+    try { code = normCode(sessionStorage.getItem(STORAGE_KEY)); } catch (err) {}
+    return code || '';
+  }
+  function isTest() {
+    return /^(1|true|y|yes)$/i.test((queryParam('test') || '').trim());
+  }
+  function digitsOf(v) { return String(v || '').replace(/[^0-9]/g, ''); }
+  function formatPhone(v) {
+    var d = digitsOf(v).slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 6) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length <= 10) {
+      if (d.slice(0, 3) === '010') return d.slice(0, 3) + '-' + d.slice(3, 7) + (d.length > 7 ? '-' + d.slice(7) : '');
+      return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    }
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
+  }
+  function sendTrack(code, ev, detail, dev, ua) {
+    try {
+      var ref = String(document.referrer || '').slice(0, 200);
+      var url = TRACK_ENDPOINT + (TRACK_ENDPOINT.indexOf('?') === -1 ? '?' : '&') +
+        'sc=' + encodeURIComponent(code || '') +
+        '&ev=' + encodeURIComponent(ev) +
+        '&d=' + encodeURIComponent(String(detail || '').slice(0, 150)) +
+        '&dev=' + encodeURIComponent(dev) +
+        '&ref=' + encodeURIComponent(ref) +
+        '&ua=' + encodeURIComponent(ua.slice(0, 250)) +
+        '&_=' + Date.now();
+      if (window.fetch) {
+        fetch(url, { method: 'GET', mode: 'no-cors', keepalive: true, cache: 'no-store' }).catch(function () {});
+      } else {
+        (new Image()).src = url;
+      }
+    } catch (err) {}
+  }
+
+  phoneEl.addEventListener('input', function () {
+    var el = phoneEl;
+    var digitsBefore = digitsOf(el.value.slice(0, el.selectionStart == null ? el.value.length : el.selectionStart)).length;
+    var formatted = formatPhone(el.value);
+    el.value = formatted;
+    el.classList.remove('invalid');
+    try {
+      if (document.activeElement === el && el.setSelectionRange) {
+        var pos = 0, seen = 0;
+        while (pos < formatted.length && seen < digitsBefore) {
+          if (/[0-9]/.test(formatted.charAt(pos))) seen++;
+          pos++;
+        }
+        el.setSelectionRange(pos, pos);
+      }
+    } catch (err) {}
+  });
+  storeEl.addEventListener('input', function () { storeEl.classList.remove('invalid'); });
+
+  function showError(t) {
+    msgEl.className = 'fc-msg err';
+    msgEl.textContent = t;
+  }
+  function clearError() {
+    if (msgEl.className.indexOf('err') !== -1) { msgEl.className = 'fc-msg'; msgEl.textContent = ''; }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending || done) return;
+    clearError();
+
+    var store = storeEl.value.replace(/\s+/g, ' ').trim();
+    var phoneDigits = digitsOf(phoneEl.value);
+    if (!store) {
+      storeEl.classList.add('invalid');
+      showError('매장명을 입력해 주세요.');
+      try { storeEl.focus(); } catch (err) {}
+      return;
+    }
+    if (!/^01[016789][0-9]{7,8}$/.test(phoneDigits)) {
+      phoneEl.classList.add('invalid');
+      showError('휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)');
+      try { phoneEl.focus(); } catch (err) {}
+      return;
+    }
+
+    var phone = formatPhone(phoneDigits);
+    var test = isTest();
+    var code = readCode() || 'direct';
+    var ua = String(navigator.userAgent || '');
+    var dev = /Mobi|Android|iPhone|iPad|iPod/i.test(ua) ? '모바일' : 'PC';
+    var detail = (test ? '[테스트] ' : '') + '무료체크요청 | 매장:' + store.slice(0, 40) + ' | 번호:' + phone + ' | 위치:플로팅팝업';
+
+    sending = true;
+    btn.disabled = true;
+    btn.textContent = '접수 중…';
+
+    sendTrack(code, 'lead_free_check', detail, dev, ua);
+    try {
+      if (typeof gtag === 'function') {
+        gtag('event', 'lead_free_check', { code: code, device: dev, test: test ? 1 : 0, location: 'fab_popup' });
+      }
+    } catch (err) {}
+
+    setTimeout(function () {
+      sending = false;
+      done = true;
+      form.hidden = true;
+      msgEl.className = 'fc-msg';
+      msgEl.textContent = '';
+      if (doneEl) doneEl.hidden = false;
+      try { if (okBtn) okBtn.focus(); } catch (err) {}
+      autoCloseTimer = setTimeout(closeModal, 7000);
+    }, 450);
   });
 })();
 </script>
