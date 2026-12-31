@@ -101,22 +101,22 @@ button{font-family:inherit;}
 /* ───────────── 상단 브랜드 바 ───────────── */
 .brandbar{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:14px 30px;background:var(--green);
-  border-bottom:2px solid var(--orange);
+  padding:14px 30px;background:var(--orange);
+  border-bottom:1px solid rgba(255,255,255,.22);
 }
 .brandbar .mark{
   display:flex;align-items:center;gap:8px;
   font-size:15px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);
-  background:#FFFDF6;border:1.5px solid var(--yellow);border-radius:100px;
+  background:#FFFDF6;border:1.5px solid rgba(28,27,25,.14);border-radius:100px;
   padding:5px 15px 5px 9px;
 }
 .brandbar .mark .logo{
   display:block;height:26px;width:auto;flex:0 0 auto;
 }
-.brandbar .tag{font-size:11px;font-weight:500;color:#BFE0D6;letter-spacing:0.02em;}
+.brandbar .tag{font-size:11px;font-weight:600;color:#1C1B19;letter-spacing:0.02em;}
 
 /* ───────────── 히어로 ───────────── */
-/* 2026-12-31 주황 + 딥그린 배색: 히어로는 코랄 오렌지 바탕에 진한 먹색 글씨(대비 5.3:1), 핵심 메시지·지표는 딥그린 패널 */
+/* 2026-12-31 A안 주황 + 화이트 미니멀: 히어로는 코랄 오렌지 바탕에 진한 먹색 글씨(대비 5.3:1), 핵심 메시지·지표는 화이트/크림 패널 */
 .hero{background:linear-gradient(180deg,#F76A3C 0%,#F25C2A 52%,#EC5423 100%);color:#1C1917;padding:34px 30px 0;}
 .hero .eyebrow{
   display:inline-block;font-size:11.5px;font-weight:700;color:#1C1917;
@@ -147,30 +147,30 @@ button{font-family:inherit;}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px;}
 .hero :focus-visible{outline-color:#1C1917;}
 .band-dark :focus-visible,.cta :focus-visible,footer :focus-visible,.sticky-bar :focus-visible{outline-color:#FFB38A;}
-/* 핵심 메시지 — H1 바로 아래, 검색하면 내 매장이 뜨는 글과 정보가 늘어나도록 (2026-12-21) — 2026-12-31 딥그린 패널로 반전 */
+/* 핵심 메시지 — H1 바로 아래, 검색하면 내 매장이 뜨는 글과 정보가 늘어나도록 (2026-12-21) — 2026-12-31 A안: 화이트/크림 패널 */
 .hero .key-msg{
   margin-top:18px;display:flex;align-items:flex-start;gap:9px;
-  background:#0E4D42;border:1px solid #0E4D42;
-  border-left:4px solid #FFD3BE;border-radius:11px;padding:12px 14px 12px 12px;
-  font-size:15px;line-height:1.58;font-weight:800;letter-spacing:-0.025em;color:#FFF7EF;
-  box-shadow:0 6px 16px rgba(10,57,47,0.22);
+  background:#FFFBF6;border:1px solid rgba(255,255,255,.8);
+  border-left:4px solid #1C1B19;border-radius:11px;padding:12px 14px 12px 12px;
+  font-size:15px;line-height:1.58;font-weight:800;letter-spacing:-0.025em;color:#1C1B19;
+  box-shadow:0 8px 24px rgba(120,38,12,.14);
 }
 .hero .key-msg .mag{
   flex:0 0 18px;width:18px;height:18px;margin-top:3px;
-  stroke:#FFB38A;fill:none;stroke-width:2.1;stroke-linecap:round;
+  stroke:#D94112;fill:none;stroke-width:2.1;stroke-linecap:round;
 }
-.hero .key-msg .hl{color:#FFB38A;}
+.hero .key-msg .hl{color:#C83E12;background:linear-gradient(transparent 70%, rgba(242,92,42,.22) 70%);border-radius:3px;}
 .stats{
-  display:flex;margin-top:26px;background:#0E4D42;border-top:0;border-radius:14px;padding:15px 12px;
-  box-shadow:0 6px 18px rgba(10,57,47,0.22);
+  display:flex;margin-top:26px;background:rgba(255,251,246,.95);border-top:0;border-radius:14px;padding:15px 12px;
+  box-shadow:0 8px 24px rgba(120,38,12,.12);
 }
-.stats > div{flex:1;padding:0 0 0 13px;border-left:1px solid rgba(255,255,255,0.16);}
+.stats > div{flex:1;padding:0 0 0 13px;border-left:1px solid rgba(28,27,25,.12);}
 .stats > div:first-child{padding-left:0;border-left:0;}
 .stats b{
-  display:block;font-size:24px;font-weight:800;color:#FFB38A;
+  display:block;font-size:24px;font-weight:800;color:#D94112;
   letter-spacing:-0.04em;line-height:1.2;
 }
-.stats span{display:block;margin-top:5px;font-size:12px;color:#BFE0D6;line-height:1.5;}
+.stats span{display:block;margin-top:5px;font-size:12px;color:#5B524B;line-height:1.5;}
 
 /* ───────────── 공통 섹션 ───────────── */
 section{padding:38px 30px 4px;}
