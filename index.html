@@ -102,7 +102,6 @@ button{font-family:inherit;}
 .brandbar{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:14px 30px;background:var(--orange);
-  border-bottom:1px solid rgba(255,255,255,.22);
 }
 .brandbar .mark{
   display:flex;align-items:center;gap:8px;
@@ -116,18 +115,18 @@ button{font-family:inherit;}
 .brandbar .tag{font-size:11px;font-weight:600;color:#1C1B19;letter-spacing:0.02em;}
 
 /* ───────────── 히어로 ───────────── */
-/* 2026-12-31 A안 주황 + 화이트 미니멀: 히어로는 코랄 오렌지 바탕에 진한 먹색 글씨(대비 5.3:1), 핵심 메시지·지표는 화이트/크림 패널 */
-.hero{background:linear-gradient(180deg,#F76A3C 0%,#F25C2A 52%,#EC5423 100%);color:#1C1917;padding:34px 30px 0;}
+/* 2026-12-31 2안 연살구·크림: 상단 브랜드바는 선명한 오렌지 유지, 히어로는 연한 살구·크림 바탕에 진한 먹색 글씨, 핵심 메시지·지표는 화이트/크림 패널 */
+.hero{background:linear-gradient(180deg, #FFF1E6 0%, #FFE0C9 100%);color:#1C1917;padding:34px 30px 0;}
 .hero .eyebrow{
   display:inline-block;font-size:11.5px;font-weight:700;color:#1C1917;
-  letter-spacing:0.04em;border:1px solid rgba(28,25,23,0.35);background:rgba(255,247,238,0.34);border-radius:100px;
+  letter-spacing:0.04em;border:1px solid #E9B396;background:#FFFFFF;border-radius:100px;
   padding:5px 12px;margin-bottom:22px;
 }
 .hero h1{
   font-size:33px;line-height:1.38;font-weight:800;letter-spacing:-0.035em;
   color:#1C1917;
 }
-.hero h1 .ul{color:#1C1917;white-space:nowrap;background:linear-gradient(transparent 78%, rgba(255,244,234,0.9) 78%);}
+.hero h1 .ul{color:#1C1917;white-space:nowrap;background:linear-gradient(transparent 78%, rgba(242,92,42,.26) 78%);}
 .hero .sub{
   margin-top:13px;font-size:14.5px;line-height:1.78;color:#33201A;font-weight:500;
 }
@@ -141,9 +140,9 @@ button{font-family:inherit;}
   font-size:14.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;
 }
 .hero-cta .primary{background:#1C1917;color:#FFF3EA;box-shadow:0 4px 12px rgba(28,25,23,0.28);}
-.hero-cta .ghost{background:rgba(255,247,238,0.34);color:#1C1917;border:1.5px solid #1C1917;}
+.hero-cta .ghost{background:#FFFFFF;color:#1C1917;border:1.5px solid #1C1917;}
 .hero-cta .primary:hover{background:#0E0C0B;}
-.hero-cta .ghost:hover{background:rgba(255,247,238,0.6);}
+.hero-cta .ghost:hover{background:#FFF5EE;}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px;}
 .hero :focus-visible{outline-color:#1C1917;}
 .band-dark :focus-visible,.cta :focus-visible,footer :focus-visible,.sticky-bar :focus-visible{outline-color:#FFB38A;}
@@ -1149,8 +1148,8 @@ footer a{color:#FFD3BE;text-decoration:underline;text-underline-offset:2px;}
     <svg viewBox="0 0 600 250" role="img" aria-label="동네 상점 거리 일러스트 — 꽃집, 우리 동네 내 매장, 미용실" style="display:block;width:100%;height:auto" preserveAspectRatio="xMidYMax meet">
     <!-- 뒤쪽 도시 실루엣 -->
     <g>
-      <rect x="0" y="122" width="40" height="128" fill="#FFA277" opacity="0.80"/><rect x="48" y="88" width="34" height="162" fill="#FFA277" opacity="0.80"/><rect x="92" y="58" width="46" height="192" fill="#FFA277" opacity="0.80"/><rect x="148" y="102" width="30" height="148" fill="#FFA277" opacity="0.80"/><rect x="236" y="46" width="38" height="204" fill="#FFA277" opacity="0.80"/><rect x="296" y="24" width="46" height="226" fill="#FFA277" opacity="0.80"/><rect x="352" y="66" width="36" height="184" fill="#FFA277" opacity="0.80"/><rect x="404" y="96" width="30" height="154" fill="#FFA277" opacity="0.80"/><rect x="448" y="60" width="40" height="190" fill="#FFA277" opacity="0.80"/><rect x="498" y="38" width="44" height="212" fill="#FFA277" opacity="0.80"/><rect x="552" y="80" width="34" height="170" fill="#FFA277" opacity="0.80"/><rect x="588" y="110" width="12" height="140" fill="#FFA277" opacity="0.80"/>
-      <rect x="20" y="140" width="36" height="110" fill="#FFBB99" opacity="0.55"/><rect x="68" y="112" width="32" height="138" fill="#FFBB99" opacity="0.55"/><rect x="118" y="96" width="30" height="154" fill="#FFBB99" opacity="0.55"/><rect x="168" y="130" width="24" height="120" fill="#FFBB99" opacity="0.55"/><rect x="260" y="70" width="30" height="180" fill="#FFBB99" opacity="0.55"/><rect x="338" y="110" width="26" height="140" fill="#FFBB99" opacity="0.55"/><rect x="438" y="82" width="30" height="168" fill="#FFBB99" opacity="0.55"/><rect x="486" y="108" width="30" height="142" fill="#FFBB99" opacity="0.55"/><rect x="540" y="66" width="34" height="184" fill="#FFBB99" opacity="0.55"/><rect x="574" y="120" width="26" height="130" fill="#FFBB99" opacity="0.55"/>
+      <rect x="0" y="122" width="40" height="128" fill="#F6C8AE" opacity="0.80"/><rect x="48" y="88" width="34" height="162" fill="#F6C8AE" opacity="0.80"/><rect x="92" y="58" width="46" height="192" fill="#F6C8AE" opacity="0.80"/><rect x="148" y="102" width="30" height="148" fill="#F6C8AE" opacity="0.80"/><rect x="236" y="46" width="38" height="204" fill="#F6C8AE" opacity="0.80"/><rect x="296" y="24" width="46" height="226" fill="#F6C8AE" opacity="0.80"/><rect x="352" y="66" width="36" height="184" fill="#F6C8AE" opacity="0.80"/><rect x="404" y="96" width="30" height="154" fill="#F6C8AE" opacity="0.80"/><rect x="448" y="60" width="40" height="190" fill="#F6C8AE" opacity="0.80"/><rect x="498" y="38" width="44" height="212" fill="#F6C8AE" opacity="0.80"/><rect x="552" y="80" width="34" height="170" fill="#F6C8AE" opacity="0.80"/><rect x="588" y="110" width="12" height="140" fill="#F6C8AE" opacity="0.80"/>
+      <rect x="20" y="140" width="36" height="110" fill="#F9D8C5" opacity="0.55"/><rect x="68" y="112" width="32" height="138" fill="#F9D8C5" opacity="0.55"/><rect x="118" y="96" width="30" height="154" fill="#F9D8C5" opacity="0.55"/><rect x="168" y="130" width="24" height="120" fill="#F9D8C5" opacity="0.55"/><rect x="260" y="70" width="30" height="180" fill="#F9D8C5" opacity="0.55"/><rect x="338" y="110" width="26" height="140" fill="#F9D8C5" opacity="0.55"/><rect x="438" y="82" width="30" height="168" fill="#F9D8C5" opacity="0.55"/><rect x="486" y="108" width="30" height="142" fill="#F9D8C5" opacity="0.55"/><rect x="540" y="66" width="34" height="184" fill="#F9D8C5" opacity="0.55"/><rect x="574" y="120" width="26" height="130" fill="#F9D8C5" opacity="0.55"/>
     </g>
     
     <!-- 왼쪽 가게: 꽃집 -->
