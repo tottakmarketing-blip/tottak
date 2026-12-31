@@ -117,7 +117,7 @@ button{font-family:inherit;}
 
 /* ───────────── 히어로 ───────────── */
 /* 2026-12-31 주황 + 딥그린 배색: 히어로는 코랄 오렌지 바탕에 진한 먹색 글씨(대비 5.3:1), 핵심 메시지·지표는 딥그린 패널 */
-.hero{background:linear-gradient(180deg,#F76A3C 0%,#F25C2A 52%,#EC5423 100%);color:#1C1917;padding:34px 30px 38px;}
+.hero{background:linear-gradient(180deg,#F76A3C 0%,#F25C2A 52%,#EC5423 100%);color:#1C1917;padding:34px 30px 0;}
 .hero .eyebrow{
   display:inline-block;font-size:11.5px;font-weight:700;color:#1C1917;
   letter-spacing:0.04em;border:1px solid rgba(28,25,23,0.35);background:rgba(255,247,238,0.34);border-radius:100px;
@@ -990,7 +990,7 @@ footer a{color:#FFD3BE;text-decoration:underline;text-underline-offset:2px;}
   .brandbar .mark{white-space:nowrap;font-size:14px;}
   .brandbar .tag{font-size:10px;line-height:1.4;text-align:right;}
   section{padding:36px 20px 6px;}
-  .hero{padding:28px 20px 32px;}
+  .hero{padding:28px 20px 0;}
   /* '15만원 / 4채널 / 제작·세팅' 세 칸이 한 줄에 균형 있게 들어가도록 살짝 축소 */
   .stats b{font-size:23px;}
 }
@@ -1052,6 +1052,43 @@ footer a{color:#FFD3BE;text-decoration:underline;text-underline-offset:2px;}
   .plan-price .num{font-size:33px;}
   .plan-rows li{grid-template-columns:44px 1fr;gap:7px;}
 }
+
+/* ───────────── 2026-12-31 히어로 하단 '동네 상점 거리' 인라인 SVG 일러스트 ───────────── */
+.shop-scene{display:block;margin:26px -30px 0;}
+.shop-scene svg{display:block;width:100%;height:auto;}
+/* ───────────── 2026-12-31 스탠다드 첫 4개월 비교 (요금 카드 아래 · 기간별 표 위) ───────────── */
+.cmp4{margin-top:14px;background:#0A392F;border:1px solid #1E5F53;border-radius:16px;padding:18px 16px 14px;box-shadow:0 10px 26px rgba(0,0,0,0.22);}
+.cmp4-title{font-size:16px;font-weight:800;letter-spacing:-0.025em;color:#FFF8F0;line-height:1.45;}
+.cmp4-sub{margin-top:6px;font-size:12.5px;line-height:1.65;color:#A9CFC5;letter-spacing:-0.005em;}
+.cmp4-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px;align-items:stretch;}
+.cmp4-col{position:relative;display:flex;flex-direction:column;border-radius:13px;padding:13px 11px 11px;background:#0E4D42;border:1px solid #1E5F53;}
+.cmp4-col.best{background:rgba(242,92,42,0.18);border:1.5px solid #FF8A5E;box-shadow:0 6px 16px rgba(0,0,0,0.20);}
+.cmp4-badge{position:absolute;top:-10px;right:9px;display:inline-block;background:#F25C2A;color:#1C1917;font-size:10.5px;font-weight:800;letter-spacing:0.01em;line-height:1.5;border-radius:100px;padding:2px 9px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,0.25);}
+.cmp4-name{font-size:12.5px;font-weight:800;letter-spacing:-0.02em;color:#FFF8F0;line-height:1.4;min-height:2.8em;}
+.cmp4-rows{margin-top:8px;list-style:none;border-top:1px solid rgba(255,255,255,0.14);}
+.cmp4-rows li{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.10);font-size:12.5px;line-height:1.4;letter-spacing:-0.01em;color:#C7E3DA;}
+.cmp4-rows li b{font-weight:800;color:#FFF8F0;white-space:nowrap;}
+.cmp4-col.best .cmp4-rows li b{color:#FFB38A;}
+.cmp4-total{margin-top:auto;padding-top:9px;}
+.cmp4-total .k{display:block;font-size:11px;font-weight:700;color:#A9CFC5;letter-spacing:0.02em;}
+.cmp4-total .v{display:block;margin-top:2px;font-size:clamp(16px,4.8vw,19px);font-weight:800;letter-spacing:-0.035em;color:#FFF8F0;line-height:1.2;white-space:nowrap;}
+.cmp4-col.best .cmp4-total .k{color:#FFC7A6;}
+.cmp4-col.best .cmp4-total .v{color:#FFB38A;}
+.cmp4-foot{margin-top:13px;padding-top:11px;border-top:1px dashed rgba(255,255,255,0.16);font-size:12.5px;line-height:1.65;letter-spacing:-0.01em;color:#A9CFC5;}
+.cmp4-foot b{display:block;font-size:13.5px;font-weight:800;color:#FFB38A;letter-spacing:-0.02em;}
+.cmp4-foot span{display:block;margin-top:2px;}
+@media (max-width:430px){
+  .shop-scene{margin:22px -20px 0;}
+  .cmp4{padding:16px 14px 12px;}
+  .cmp4-col{padding:12px 10px 10px;}
+}
+@media (max-width:359px){
+  .cmp4{padding:15px 11px 11px;}
+  .cmp4-grid{gap:7px;}
+  .cmp4-col{padding:11px 8px 9px;}
+  .cmp4-rows li{font-size:12px;padding:5px 0;}
+  .cmp4-badge{font-size:10px;right:6px;padding:2px 7px;}
+}
 </style>
 </head>
 <body>
@@ -1075,6 +1112,134 @@ footer a{color:#FFD3BE;text-decoration:underline;text-underline-offset:2px;}
     <div><b>15만원~</b><span>월 이용료<br>라이트 기준</span></div>
     <div><b>4채널</b><span>스탠다드 기준<br>대표 4대 채널 통합 관리</span></div>
     <div><b>제작·세팅</b><span>스탠다드 순차 무제한<br>전담 세팅<br>영업일 2~3일 발행</span></div>
+  </div>
+  <div class="shop-scene">
+    <svg viewBox="0 0 600 250" role="img" aria-label="동네 상점 거리 일러스트 — 꽃집, 우리 동네 내 매장, 미용실" style="display:block;width:100%;height:auto" preserveAspectRatio="xMidYMax meet">
+    <!-- 뒤쪽 도시 실루엣 -->
+    <g>
+      <rect x="0" y="122" width="40" height="128" fill="#FFA277" opacity="0.80"/><rect x="48" y="88" width="34" height="162" fill="#FFA277" opacity="0.80"/><rect x="92" y="58" width="46" height="192" fill="#FFA277" opacity="0.80"/><rect x="148" y="102" width="30" height="148" fill="#FFA277" opacity="0.80"/><rect x="236" y="46" width="38" height="204" fill="#FFA277" opacity="0.80"/><rect x="296" y="24" width="46" height="226" fill="#FFA277" opacity="0.80"/><rect x="352" y="66" width="36" height="184" fill="#FFA277" opacity="0.80"/><rect x="404" y="96" width="30" height="154" fill="#FFA277" opacity="0.80"/><rect x="448" y="60" width="40" height="190" fill="#FFA277" opacity="0.80"/><rect x="498" y="38" width="44" height="212" fill="#FFA277" opacity="0.80"/><rect x="552" y="80" width="34" height="170" fill="#FFA277" opacity="0.80"/><rect x="588" y="110" width="12" height="140" fill="#FFA277" opacity="0.80"/>
+      <rect x="20" y="140" width="36" height="110" fill="#FFBB99" opacity="0.55"/><rect x="68" y="112" width="32" height="138" fill="#FFBB99" opacity="0.55"/><rect x="118" y="96" width="30" height="154" fill="#FFBB99" opacity="0.55"/><rect x="168" y="130" width="24" height="120" fill="#FFBB99" opacity="0.55"/><rect x="260" y="70" width="30" height="180" fill="#FFBB99" opacity="0.55"/><rect x="338" y="110" width="26" height="140" fill="#FFBB99" opacity="0.55"/><rect x="438" y="82" width="30" height="168" fill="#FFBB99" opacity="0.55"/><rect x="486" y="108" width="30" height="142" fill="#FFBB99" opacity="0.55"/><rect x="540" y="66" width="34" height="184" fill="#FFBB99" opacity="0.55"/><rect x="574" y="120" width="26" height="130" fill="#FFBB99" opacity="0.55"/>
+    </g>
+    
+    <!-- 왼쪽 가게: 꽃집 -->
+    <g>
+      <rect x="20" y="104" width="152" height="146" fill="#6E241C"/>
+      <rect x="20" y="236" width="152" height="14" fill="#571B14"/>
+      <text x="96" y="135" text-anchor="middle" font-size="22" font-weight="800" letter-spacing="-0.6" fill="#FFF3E2">꽃집</text>
+      <rect x="8" y="146" width="17.6" height="13" fill="#FFF3E2"/>
+      <rect x="25.2" y="146" width="17.6" height="13" fill="#FFE0C4"/>
+      <rect x="42.4" y="146" width="17.6" height="13" fill="#FFF3E2"/>
+      <rect x="59.6" y="146" width="17.6" height="13" fill="#FFE0C4"/>
+      <rect x="76.8" y="146" width="17.6" height="13" fill="#FFF3E2"/>
+      <rect x="94" y="146" width="17.6" height="13" fill="#FFE0C4"/>
+      <rect x="111.2" y="146" width="17.6" height="13" fill="#FFF3E2"/>
+      <rect x="128.4" y="146" width="17.6" height="13" fill="#FFE0C4"/>
+      <rect x="145.6" y="146" width="17.6" height="13" fill="#FFF3E2"/>
+      <rect x="162.8" y="146" width="17.6" height="13" fill="#FFE0C4"/>
+      <circle cx="16.6" cy="159" r="8.8" fill="#FFF3E2"/>
+      <circle cx="33.8" cy="159" r="8.8" fill="#FFE0C4"/>
+      <circle cx="51" cy="159" r="8.8" fill="#FFF3E2"/>
+      <circle cx="68.2" cy="159" r="8.8" fill="#FFE0C4"/>
+      <circle cx="85.4" cy="159" r="8.8" fill="#FFF3E2"/>
+      <circle cx="102.6" cy="159" r="8.8" fill="#FFE0C4"/>
+      <circle cx="119.8" cy="159" r="8.8" fill="#FFF3E2"/>
+      <circle cx="137" cy="159" r="8.8" fill="#FFE0C4"/>
+      <circle cx="154.2" cy="159" r="8.8" fill="#FFF3E2"/>
+      <circle cx="171.4" cy="159" r="8.8" fill="#FFE0C4"/>
+      <rect x="34" y="184" width="86" height="52" fill="#F8CB8F"/>
+      <!-- 창문 속 실루엣 2명 -->
+      <circle cx="58" cy="203" r="8.5" fill="#FFE2A0"/>
+      <path d="M46 236v-13a12 12 0 0 1 24 0v13z" fill="#0E4D42"/>
+      <circle cx="88" cy="200" r="8.5" fill="#FFF7EA"/>
+      <path d="M76 236v-15a12 12 0 0 1 24 0v15z" fill="#0E4D42"/>
+      <rect x="128" y="184" width="32" height="66" fill="#E3AE7E"/>
+      <rect x="133" y="190" width="22" height="30" fill="#F8CB8F"/>
+    </g>
+    
+    <!-- 오른쪽 가게: 미용실 -->
+    <g>
+      <rect x="422" y="112" width="138" height="138" fill="#8E3524"/>
+      <rect x="422" y="238" width="138" height="12" fill="#772B1D"/>
+      <text x="491" y="143" text-anchor="middle" font-size="22" font-weight="800" letter-spacing="-0.6" fill="#FFF3E2">미용실</text>
+      <rect x="412" y="154" width="16.2" height="13" fill="#FFF3E2"/>
+      <rect x="427.8" y="154" width="16.2" height="13" fill="#FFE0C4"/>
+      <rect x="443.6" y="154" width="16.2" height="13" fill="#FFF3E2"/>
+      <rect x="459.4" y="154" width="16.2" height="13" fill="#FFE0C4"/>
+      <rect x="475.2" y="154" width="16.2" height="13" fill="#FFF3E2"/>
+      <rect x="491" y="154" width="16.2" height="13" fill="#FFE0C4"/>
+      <rect x="506.8" y="154" width="16.2" height="13" fill="#FFF3E2"/>
+      <rect x="522.6" y="154" width="16.2" height="13" fill="#FFE0C4"/>
+      <rect x="538.4" y="154" width="16.2" height="13" fill="#FFF3E2"/>
+      <rect x="554.2" y="154" width="16.2" height="13" fill="#FFE0C4"/>
+      <circle cx="419.9" cy="167" r="8.1" fill="#FFF3E2"/>
+      <circle cx="435.7" cy="167" r="8.1" fill="#FFE0C4"/>
+      <circle cx="451.5" cy="167" r="8.1" fill="#FFF3E2"/>
+      <circle cx="467.3" cy="167" r="8.1" fill="#FFE0C4"/>
+      <circle cx="483.1" cy="167" r="8.1" fill="#FFF3E2"/>
+      <circle cx="498.9" cy="167" r="8.1" fill="#FFE0C4"/>
+      <circle cx="514.7" cy="167" r="8.1" fill="#FFF3E2"/>
+      <circle cx="530.5" cy="167" r="8.1" fill="#FFE0C4"/>
+      <circle cx="546.3" cy="167" r="8.1" fill="#FFF3E2"/>
+      <circle cx="562.1" cy="167" r="8.1" fill="#FFE0C4"/>
+      <rect x="436" y="192" width="36" height="58" fill="#E3AE7E"/>
+      <rect x="442" y="198" width="24" height="26" fill="#F8CB8F"/>
+      <rect x="482" y="192" width="68" height="46" fill="#F8CB8F"/>
+      <rect x="502" y="200" width="18" height="30" rx="9" fill="#FFDCA8"/>
+      <!-- 작은 회전 간판(이발소 폴) -->
+      <clipPath id="ttPoleClip"><rect x="566" y="182" width="14" height="52" rx="7"/></clipPath>
+      <rect x="566" y="182" width="14" height="52" rx="7" fill="#FFF8EE"/>
+      <g clip-path="url(#ttPoleClip)">
+        <path d="M562 179L584 157M562 190L584 168M562 201L584 179M562 212L584 190M562 223L584 201M562 234L584 212M562 245L584 223" stroke="#0E4D42" stroke-width="6"/>
+      </g>
+      <rect x="564" y="176" width="18" height="7" rx="3.5" fill="#0E4D42"/>
+      <rect x="564" y="233" width="18" height="7" rx="3.5" fill="#0E4D42"/>
+    </g>
+    
+    <!-- 가운데 메인 가게: 우리 동네 내 매장 -->
+    <g>
+      <rect x="170" y="42" width="260" height="208" fill="#0E4D42"/>
+      <rect x="170" y="236" width="260" height="14" fill="#0A392F"/>
+      <text x="300" y="73" text-anchor="middle" font-size="25" font-weight="800" letter-spacing="-0.7" fill="#FFF6EA">우리 동네 내 매장</text>
+      <rect x="158" y="86" width="22.2" height="15" fill="#FFD9A2"/>
+      <rect x="179.8" y="86" width="22.2" height="15" fill="#FFE9CC"/>
+      <rect x="201.7" y="86" width="22.2" height="15" fill="#FFD9A2"/>
+      <rect x="223.5" y="86" width="22.2" height="15" fill="#FFE9CC"/>
+      <rect x="245.4" y="86" width="22.2" height="15" fill="#FFD9A2"/>
+      <rect x="267.2" y="86" width="22.2" height="15" fill="#FFE9CC"/>
+      <rect x="289.1" y="86" width="22.2" height="15" fill="#FFD9A2"/>
+      <rect x="310.9" y="86" width="22.2" height="15" fill="#FFE9CC"/>
+      <rect x="332.8" y="86" width="22.2" height="15" fill="#FFD9A2"/>
+      <rect x="354.6" y="86" width="22.2" height="15" fill="#FFE9CC"/>
+      <rect x="376.5" y="86" width="22.2" height="15" fill="#FFD9A2"/>
+      <rect x="398.3" y="86" width="22.2" height="15" fill="#FFE9CC"/>
+      <rect x="420.2" y="86" width="22.2" height="15" fill="#FFD9A2"/>
+      <circle cx="168.9" cy="101" r="11.1" fill="#FFD9A2"/>
+      <circle cx="190.8" cy="101" r="11.1" fill="#FFE9CC"/>
+      <circle cx="212.6" cy="101" r="11.1" fill="#FFD9A2"/>
+      <circle cx="234.5" cy="101" r="11.1" fill="#FFE9CC"/>
+      <circle cx="256.3" cy="101" r="11.1" fill="#FFD9A2"/>
+      <circle cx="278.2" cy="101" r="11.1" fill="#FFE9CC"/>
+      <circle cx="300" cy="101" r="11.1" fill="#FFD9A2"/>
+      <circle cx="321.8" cy="101" r="11.1" fill="#FFE9CC"/>
+      <circle cx="343.7" cy="101" r="11.1" fill="#FFD9A2"/>
+      <circle cx="365.5" cy="101" r="11.1" fill="#FFE9CC"/>
+      <circle cx="387.4" cy="101" r="11.1" fill="#FFD9A2"/>
+      <circle cx="409.2" cy="101" r="11.1" fill="#FFE9CC"/>
+      <circle cx="431.1" cy="101" r="11.1" fill="#FFD9A2"/>
+      <!-- 따뜻한 노란 창문 -->
+      <rect x="190" y="128" width="118" height="90" fill="#FFDF88"/>
+      <!-- 진열대 실루엣 -->
+      <rect x="200" y="188" width="98" height="6" fill="#0B4137"/>
+      <rect x="206" y="194" width="6" height="24" fill="#0B4137"/>
+      <rect x="286" y="194" width="6" height="24" fill="#0B4137"/>
+      <rect x="222" y="170" width="16" height="18" fill="#FFF7E6"/>
+      <rect x="250" y="164" width="18" height="24" fill="#FFF7E6"/>
+      <!-- 문 -->
+      <rect x="326" y="128" width="70" height="122" fill="#FFD166"/>
+      <rect x="336" y="138" width="50" height="42" fill="#FFE39A"/>
+      <circle cx="387" cy="196" r="4.2" fill="#0B4137"/>
+    </g>
+    </svg>
   </div>
 </div>
 
@@ -1719,6 +1884,36 @@ footer a{color:#FFD3BE;text-decoration:underline;text-underline-offset:2px;}
       </ul>
       <a class="plan-cta" href="#contact">스탠다드로 상담 문의</a>
     </div>
+  </div>
+
+  <!-- 2026-12-31: 스탠다드 첫 4개월 비교 (약정 없이 매달 연장 vs 첫 달 이용 후 3개월 약정) -->
+  <div class="cmp4">
+    <h3 class="cmp4-title" id="cmp4Title">스탠다드 첫 4개월, 얼마를 내나요?</h3>
+    <p class="cmp4-sub">첫 달은 약정 없이 써 보시고, 만족하실 때만 2개월 차에 약정을 고르시면 됩니다.</p>
+    <div class="cmp4-grid">
+      <div class="cmp4-col">
+        <p class="cmp4-name">약정 없이 매달 연장</p>
+        <ul class="cmp4-rows">
+          <li><span>첫 달</span><b>19.9만</b></li>
+          <li><span>2개월</span><b>25만</b></li>
+          <li><span>3개월</span><b>25만</b></li>
+          <li><span>4개월</span><b>25만</b></li>
+        </ul>
+        <p class="cmp4-total"><span class="k">합계</span><span class="v">94만 9천 원</span></p>
+      </div>
+      <div class="cmp4-col best">
+        <span class="cmp4-badge">15만 3천 원 절약</span>
+        <p class="cmp4-name">첫 달 이용 후 3개월 약정</p>
+        <ul class="cmp4-rows">
+          <li><span>첫 달</span><b>19.9만</b></li>
+          <li><span>2개월</span><b>19.9만</b></li>
+          <li><span>3개월</span><b>19.9만</b></li>
+          <li><span>4개월</span><b>19.9만</b></li>
+        </ul>
+        <p class="cmp4-total"><span class="k">합계</span><span class="v">79만 6천 원</span></p>
+      </div>
+    </div>
+    <p class="cmp4-foot"><b>약정하면 4개월 동안 15만 3천 원을 아낍니다.</b><span>약정이 끝나도 자동으로 다시 약정되지 않습니다.</span></p>
   </div>
 
   <div class="period">
