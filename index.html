@@ -882,18 +882,33 @@ footer a{color:#FFD3BE;text-decoration:underline;text-underline-offset:2px;}
   opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-/* ───────────── 10초 무료 체크 유입 폼 (사장님이 힘든 이유 바로 위로 이동, 2026-12-30) — 2026-12-31 주황 히어로와 겹치지 않게 딥그린 테두리 + 민트·크림 톤으로 교체 ───────────── */
+/* ───────────── 10초 무료 체크 유입 폼 (사장님이 힘든 이유 바로 위로 이동, 2026-12-30) — 2026-12-31 오렌지·골드 그라데이션 테두리 + 글로우 펄스 강조 ───────────── */
 .freecheck{background:transparent;padding:16px 30px 4px;}
 .fc-card{
-  background:linear-gradient(165deg,#F8FCFA 0%,#E1F3EC 100%);
-  border:2.5px solid #0E4D42;border-radius:18px;
+  background:linear-gradient(155deg,#FFFDF8 0%,#FFF0E2 100%) padding-box,linear-gradient(135deg,#FF4D1A 0%,#FF8C32 45%,#FFB703 100%) border-box;
+  border:3px solid transparent;border-radius:18px;
   padding:22px 20px 18px;
-  box-shadow:0 8px 24px rgba(14,77,66,0.14),0 0 0 4px rgba(14,77,66,0.10);
+  box-shadow:0 10px 26px rgba(242,92,42,.18);
+  animation:fcPulseGlow 2.2s ease-in-out infinite;
+}
+@keyframes fcPulseGlow{
+  0%,100%{box-shadow:0 10px 26px rgba(242,92,42,.18);}
+  50%{box-shadow:0 12px 34px rgba(242,92,42,.38),0 0 0 5px rgba(255,100,51,.14);}
 }
 .fc-badge{
-  display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:0.08em;
-  color:#FFF8F0;background:#0E4D42;border:1px solid #0E4D42;
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:800;letter-spacing:0.08em;
+  color:#FFFFFF;background:#C2410C;border:1px solid #C2410C;
   border-radius:100px;padding:4px 11px;line-height:1.4;
+}
+.fc-badge::before{
+  content:'';width:7px;height:7px;border-radius:50%;flex:0 0 7px;
+  background:#FFD166;box-shadow:0 0 0 2px rgba(255,209,102,.28);
+  animation:fcDotBlink 1.4s ease-in-out infinite;
+}
+@keyframes fcDotBlink{
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:.35;transform:scale(.8);}
 }
 .freecheck h2{
   margin-top:11px;font-size:21px;line-height:1.42;font-weight:800;
@@ -913,15 +928,32 @@ footer a{color:#FFD3BE;text-decoration:underline;text-underline-offset:2px;}
 .fc-field input:focus{border-color:#0E4D42;box-shadow:0 0 0 3px rgba(14,77,66,0.20);}
 .fc-field input.invalid{border-color:#b91c1c;box-shadow:0 0 0 3px rgba(185,28,28,0.16);}
 .fc-btn{
+  position:relative;overflow:hidden;
   display:block;width:100%;min-height:54px;margin-top:3px;padding:0 12px;
-  background:#0E4D42;color:#FFFFFF;border:0;border-radius:12px;
+  background:linear-gradient(135deg,#FF6433 0%,#D94112 100%);
+  color:#FFFFFF;border:0;border-radius:12px;
   font-size:16.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;
-  box-shadow:0 3px 0 #062A22;cursor:pointer;
-  transition:transform .08s ease, background .15s ease, opacity .15s ease;
+  box-shadow:0 4px 14px rgba(217,65,18,.32);cursor:pointer;
+  transition:transform .08s ease, filter .15s ease, opacity .15s ease;
 }
-.fc-btn:hover,.fc-btn:focus-visible{background:#0A392F;}
-.fc-btn:active{transform:translateY(1px);background:#0A392F;box-shadow:0 2px 0 #062A22;}
+.fc-btn::after{
+  content:'';position:absolute;top:-20%;left:0;width:38%;height:140%;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.38) 50%,rgba(255,255,255,0) 100%);
+  transform:translateX(-160%) skewX(-20deg);pointer-events:none;
+  animation:fcShimmer 3.6s ease-in-out infinite;
+}
+@keyframes fcShimmer{
+  0%{transform:translateX(-160%) skewX(-20deg);}
+  55%,100%{transform:translateX(360%) skewX(-20deg);}
+}
+.fc-btn:hover,.fc-btn:focus-visible{filter:brightness(1.07);}
+.fc-btn:active{transform:translateY(1px);filter:brightness(.96);box-shadow:0 2px 8px rgba(217,65,18,.30);}
 .fc-btn:disabled{opacity:.6;cursor:default;}
+@media (prefers-reduced-motion:reduce){
+  .fc-card{animation:none;box-shadow:0 12px 34px rgba(242,92,42,.30),0 0 0 5px rgba(255,100,51,.12);}
+  .fc-badge::before{animation:none;opacity:1;transform:none;}
+  .fc-btn::after{display:none;animation:none;}
+}
 .fc-note{margin-top:11px;font-size:12px;line-height:1.6;color:#3A6258;text-align:center;letter-spacing:-0.005em;}
 .fc-msg{display:none;margin-top:14px;padding:13px 14px;border-radius:11px;font-size:13.5px;font-weight:700;line-height:1.65;text-align:center;letter-spacing:-0.01em;}
 .fc-msg.ok{display:block;background:#FFFFFF;border:2px solid #0E4D42;color:#0A392F;}
